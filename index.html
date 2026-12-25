@@ -15,8 +15,8 @@
 <style>
 /* Idea: the phone is one column of light, so the whole interface sits on that column's dot grid.
    White only, on black. Solid pixels = active or lit. Pixels cut by scanlines = waiting. */
-@font-face{font-family:Solid;src:url(data:font/woff2;base64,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) format("woff2")}
-@font-face{font-family:Scan;src:url(data:font/woff2;base64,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) format("woff2")}
+@font-face{font-family:Solid;src:url(data:font/woff2;base64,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) format("woff2")}
+@font-face{font-family:Scan;src:url(data:font/woff2;base64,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) format("woff2")}
 :root{color-scheme:dark;--bg:#000;--ink:#fff;--dim:#a3a3a3;--line:#333;--hot:#fff;--g:max(16px,env(safe-area-inset-left,0px))}
 *{box-sizing:border-box;min-width:0;margin:0}
 html,body{height:100%;background:var(--bg)}
@@ -41,7 +41,7 @@ h1{font:inherit;font-size:20px}
 #stage{display:block;width:100%;height:clamp(168px,29svh,320px);touch-action:pan-y;cursor:ew-resize}
 #read{display:flex;justify-content:space-between;gap:12px;padding:10px var(--g) 4px;color:var(--dim);min-height:39px}
 #chips{color:var(--hot);white-space:nowrap;overflow:hidden;display:flex;gap:12px}
-#chips span{font-family:Scan}#chips .on{font-family:Solid}
+#chips span{font-family:Scan}#chips .on{font-family:Solid}#chips i{width:6px;flex:none}
 #cap{white-space:nowrap}
 </style>
 <header><h1>Airstripe</h1><button id="gyro" type="button">Gyro off</button><span id="hz" aria-live="off"></span></header>
@@ -108,7 +108,7 @@ label:has(:focus-visible){outline:2px solid var(--ink);outline-offset:2px}
 <p><b>Dark room.</b> Brightness to maximum. Night Shift and True Tone off.</p>
 <p><b>Lock portrait</b> in Control Center, or the screen turns mid wave.</p>
 <p><b>Screen to the viewer.</b> Grip the bottom edge, thumb off the glass.</p>
-<p id="hEye"><b>By eye:</b> short fast waves, 20 to 30 cm, about three swings a second. Wide waves only stretch the letters.</p>
+<p id="hEye"><b>By eye:</b> short fast waves, 20 to 30 cm, about three swings a second. Look at one fixed point, not at the phone. The light burns only while the phone moves to the viewer's right, and the message is spelled letter by letter.</p>
 <p id="hCam" hidden><b>By camera:</b> fix it on a stand. Sweep once so the arc is measured, then open the shutter for 2 to 4 seconds and sweep the same way again. Hold still between sweeps.</p>
 <p id="h120" hidden><b>iPhone Pro:</b> Settings, Apps, Safari, Advanced, Feature Flags, turn off "Prefer Page Rendering Updates near 60fps", restart Safari. It doubles the columns. Brave and Chrome have no such switch and stay at 60. There, try Frames: Boost.</p>
 <p id="h30" hidden><b>The screen is running at half speed.</b> Turn off Low Power Mode.</p>
@@ -189,6 +189,16 @@ const Stripe = (() => {
     });
   }
 
+  // One letter per swing. The only thing that stays readable with a real hand and an unknown screen delay.
+  // A dark beat separates words, double letters and the end of the message.
+  function letters(text) {
+    const out = [], blank = () => { const b = bitmap(8, ROWS); b.blank = true; b.label = ''; return b; }, words = text.toUpperCase().normalize('NFC').split(/\s+/).filter(Boolean);
+    words.forEach((word, i) => { let before = ''; if (i) out.push(blank());
+      for (const ch of word) { if (ch === before) out.push(blank()); out.push(pages(ch, 8, true)[0]); before = ch; } });
+    if (out.length > 1) out.push(blank());
+    return out;
+  }
+
   // How many columns one swing can carry: mid swing the hand crosses about 0.7 of a column per frame at most. More than 12 blur
   // anyway, because two swings never land on exactly the same spot (both found by simulation).
   const fit = (swing, hz) => Math.max(8, Math.min(12, Math.floor(.7 * (1 - 2 * MARGIN) * 2 / Math.PI * swing * hz)));
@@ -207,14 +217,14 @@ const Stripe = (() => {
      The accelerometer gives real lateral speed but is noisy. The gyroscope is clean but does not know the
      arm length. The filter learns the arm length from both, then trusts the gyro as far as the two agree. */
   class Swing {
-    constructor() { this.reset(); }
+    constructor() { this.sign = 1; this.reset(); }
     reset() {
-      Object.assign(this, { t: 0, dt: 1 / 60, a0: 0, va: 0, dc: 0, hp: [0,0,0], w0: null, x: 0, v: 0, turns: 0, S: .32, lo: 0, hi: 0, peak: 0, dir: 0, trust: 0, th: 0, thLo: 0, thHi: 0,
+      Object.assign(this, { t: 0, dt: 1 / 60, a0: 0, va: 0, dc: 0, hp: [0,0,0], w0: null, x: 0, v: 0, turns: 0, S: .32, lo: 0, hi: 0, peak: 0, dir: 0, trust: 0, odd: 0, th: 0, thLo: 0, thHi: 0,
         R: [[0,0,0],[0,0,0],[0,0,0]], q: [0,0,0], yy: 0, turn: null });
     }
     push(t, ax, w) { // t s, ax m/s2 along the short side of the phone, w [x,y,z] rad/s
-      if (!this.t || t - this.t > .25) { this.reset(); this.t = t; this.a0 = ax; this.w0 = w; return; }
-      const raw = t - this.t; if (raw <= 0) return;
+      if (!this.t || t - this.t > .25) { this.reset(); this.t = t; this.a0 = ax * this.sign; this.w0 = w; return; }
+      ax *= this.sign; const raw = t - this.t; if (raw <= 0) return;
       this.t = t; const dt = this.dt += (Math.min(.05, raw) - this.dt) * (Math.abs(raw - this.dt) > .012 ? 1 : .1);
       const TAU = .6, k = Math.exp(-dt / TAU);
       this.dc += (ax - this.dc) * dt / 1.5; ax -= this.dc;  // sensor bias
@@ -229,6 +239,10 @@ const Stripe = (() => {
         const A = this.R.map((r, i) => r.map((v, j) => v + (i === j ? tr * .02 + .1 : 0))), c = solve3(A, this.q);
         vg = c[0]*g[0] + c[1]*g[1] + c[2]*g[2];
         const ex = c[0]*this.q[0] + c[1]*this.q[1] + c[2]*this.q[2];
+        // A phone waved like a wiper leans the way it moves. If the accelerometer claims the opposite, its sign is wrong
+        // on this device and the text would come out mirrored: flip it once and start over.
+        this.odd = this.R[2][2] > tr * .6 && c[2] > .08 && ex > this.yy * .5 ? this.odd + 1 : 0;
+        if (this.odd > 24) { this.sign = -this.sign; this.reset(); return; }
         this.trust = Math.max(0, Math.min(1, ex / (this.yy + 1e-6)));
       }
       const v0 = this.v, x0 = this.x;
@@ -319,15 +333,16 @@ const Stripe = (() => {
     return { list: cs.map(c => [c, at(c)]), pitch, alpha, prev: { c: lead, dir: pose.dir, turns: pose.turns } };
   }
 
-  return { ROWS, MARGIN, dots7, arcFit, beam, bitmap, glyph, pages, fit, Swing, Arc, columns, zone };
+  return { ROWS, MARGIN, letters, dots7, arcFit, beam, bitmap, glyph, pages, fit, Swing, Arc, columns, zone };
 })();
 
 </script>
 <script>
 {
 const $ = id => document.getElementById(id), KEY = 'airstripe1';
-const S = { src:'text', mode:'eye', text:'Hi ♥', frames:'normal', glass:'high', ok:false, beam:'stripe', way:'both', cols:'auto', arc:'auto', detail:'24', mirror:'off', sync:45, thr:50, inv:false, dit:false, img:'', swing:0 };
-const boot = saved => { try { Object.assign(S, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch {} Object.assign(S, saved || {}); init(); };
+const S = { src:'text', mode:'eye', text:'Hi ♥', frames:'normal', glass:'high', ok:false, beam:'window', way:'one', read:'letters', set:9, cols:'auto', arc:'auto', detail:'24', mirror:'off', sync:45, thr:50, inv:false, dit:false, img:'', swing:0 };
+const NEW = { beam:'window', way:'one', read:'letters', frames:'normal', cols:'auto', set:9 };   // older saved settings drew both ways, which doubles the text
+const boot = saved => { try { const o = JSON.parse(localStorage.getItem(KEY) || '{}'); Object.assign(S, o, o.set === 9 ? {} : NEW); } catch {} if (saved?.set === 9) Object.assign(S, saved); init(); };
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} };
 
 /* ---------- refresh rate ---------- */
@@ -344,7 +359,7 @@ const boost = () => S.frames === 'boost', rateNow = () => boost() ? Math.max(120
 const auto = () => S.cols === 'auto' ? Stripe.fit(S.swing || .32, rateNow()) : +S.cols;
 function build(n = auto()) {
   if (S.src === 'image' && picture) frames = [dots(S.mode === 'eye' ? n : 0)];
-  else { const t = S.src === 'image' ? '♥' : clean(S.text); frames = S.mode === 'eye' ? Stripe.pages(t, n, true) : Stripe.pages(t, 0, false); }
+  else { const t = S.src === 'image' ? '♥' : clean(S.text); frames = S.mode === 'eye' ? S.read === 'letters' ? Stripe.letters(t) : Stripe.pages(t, n, true) : Stripe.pages(t, 0, false); }
   if (!frames.length) frames = [Stripe.bitmap(S.mode === 'eye' ? n : 8, Stripe.ROWS)];
   if (page >= frames.length) page = 0;
   caption();
@@ -364,11 +379,11 @@ function dots(n) {
 let arcSeen = 0; const secs = b => Math.max(.8, 2 * b.cols / hz);
 function caption() {
   const b = frames[0];
-  $('cap').textContent = S.mode === 'eye' ? b.cols + ' columns a swing' : (arcSeen ? Math.round(arcSeen) + '° sweep' : 'Measures your sweep');
+  $('cap').textContent = S.mode === 'eye' ? (S.read === 'letters' && S.src === 'text' ? '1 letter a swing' : b.cols + ' columns a swing') : (arcSeen ? Math.round(arcSeen) + '° sweep' : 'Measures your sweep');
   $('note').hidden = !note; $('note').textContent = note;
-  $('chips').replaceChildren(...(S.mode === 'eye' && frames.length > 1 ? frames.map((f, i) => { const e = document.createElement('span'); e.textContent = f.label; e.className = i === page ? 'on' : ''; return e; }) : []));
+  $('chips').replaceChildren(...(S.mode === 'eye' && frames.length > 1 ? frames.map((f, i) => { if (f.blank) { const g = document.createElement('i'); return g; } const e = document.createElement('span'); e.textContent = f.label; e.className = i === page ? 'on' : ''; return e; }) : []));
 }
-const chip = () => [...$('chips').children].forEach((e, i) => { e.className = i === page ? 'on' : ''; if (i === page && $('chips').scrollWidth > $('chips').clientWidth) $('chips').scrollLeft = e.offsetLeft - $('chips').offsetLeft; });
+const chip = () => [...$('chips').children].forEach((e, i) => { e.className = i === page ? 'on' : ''; if (i === page && e.tagName === 'SPAN' && $('chips').scrollWidth > $('chips').clientWidth) $('chips').scrollLeft = e.offsetLeft - $('chips').offsetLeft; });
 
 /* ---------- stage: the stripe writes the message, dots stay as an afterglow ---------- */
 let note = '', page = 0, W = 0, H = 0, mem = new Float32Array(0), gridKey = '', hand = null, phase = 0, prevC = -1;
@@ -429,7 +444,7 @@ const wait = (p, ms) => Promise.race([p, new Promise(r => setTimeout(r, ms, null
    2. iOS must let the site use motion (DeviceMotionEvent.requestPermission, only straight from a tap)
    Trap: if lock 1 is closed, Safari answers lock 2 with "denied" at once and shows no popup. A real refusal takes a person
    longer than a blink, so a fast "denied" inside a frame means lock 1, whatever claude.ai reports. */
-const framed = (() => { try { return self !== top; } catch { return true; } })(), VERSION = 8;
+const framed = (() => { try { return self !== top; } catch { return true; } })(), VERSION = 9;
 const tries = v => { try { if (v === undefined) return +sessionStorage.getItem('airstripe-tries') || 0; sessionStorage.setItem('airstripe-tries', v); } catch {} return 9; };
 let trace = '', cancelled = false;
 async function openFrame() { // lock 1. Ends in a reload, or in a message
@@ -475,7 +490,7 @@ const fitAir = () => { const r = Math.min(2, devicePixelRatio || 1); aw = innerW
 addEventListener('resize', () => run && fitAir());
 function open(test) {
   const mode = test ? 'eye' : S.mode; build(); swing.reset(); page = 0;
-  run = { mode, test, n: auto(), t: 0, since: performance.now(), pageAt: 0, turn: 0, prev: null, best: 0, fr: 0 };
+  run = { mode, test, n: auto(), t: 0, since: performance.now(), pageAt: 0, turn: 0, prev: null, best: 0, fr: 0, pass: 0 };
   if (mode === 'camera') arc = new Stripe.Arc(S.arc === 'auto' ? 0 : +S.arc);
   $('run').hidden = false; $('app').inert = true; fitAir(); say('', '');
   try { navigator.wakeLock?.request('screen').then(l => { if (run) lock = l; else l.release(); }, () => {}); } catch {}
@@ -534,21 +549,25 @@ function drawAir(ms) {
   say('', '');
   if (p.turns !== run.turn) {                       // pages change only at a turning point, in the dark
     run.turn = p.turns; if (p.turns > 6) { run.best = p.S; run.span = p.span; }
-    if (!run.test && now - run.pageAt > 1.4 && p.turns % 2) { run.pageAt = now; page = (page + 1) % frames.length;
-      if (S.cols === 'auto') { const n = Stripe.fit(p.S, rateNow()); if (Math.abs(n - run.n) > Math.max(1, run.n * .2)) { run.n = n; build(n); } } }
+    if (!run.test && (p.dir < 0 || S.way === 'both')) {   // count passes that were lit, change the letter while it is dark
+      run.pass += S.way === 'both' ? .5 : 1; const f = frames[page], need = f.blank ? 1 : S.read === 'letters' && S.src === 'text' ? 2 : 3;
+      if (frames.length > 1 && run.pass >= need) { run.pass = 0; page = (page + 1) % frames.length;
+        if (S.cols === 'auto' && S.read !== 'letters') { const n = Stripe.fit(p.S, rateNow()); if (Math.abs(n - run.n) > Math.max(1, run.n * .2)) { run.n = n; build(n); } } }
+    }
   }
   const b = run.test ? run.line ||= (() => { const l = Stripe.bitmap(9, 12); for (let r = 0; r < 12; r++) l.d[r * 9 + 4] = 1; return l; })() : frames[page];
   if (boost() && !run.test) return float(b, now, lead);
   const B = Stripe.beam(run.test ? 'stripe' : S.beam, p, T, b.cols, run.prev); run.prev = B.prev;
-  if (S.way === 'one' && p.dir < 0) return;
-  const px = 1000 * MM, w = Math.min(B.pitch * .5, .014) * px, F = Stripe.arcFit(p, ah / px); run.deg = F.deg;
+  if (S.way === 'one' && !run.test && p.dir < 0) return;
+  const px = 1000 * MM, w = (S.beam === 'window' && !run.test ? Math.min(B.pitch * .72, .024) : Math.min(B.pitch * .5, .014)) * px, F = Stripe.arcFit(p, ah / px); run.deg = F.deg;
   ax.save(); ax.translate(aw / 2, ah / 2); ax.rotate(-F.th); ax.translate(0, -F.y * px);   // the page stays upright in the air while the phone leans and drops
   for (const [c, off] of B.list) column(b, c, off * px, w, B.alpha, F.tall * px); ax.restore();
 }
 
 /* ---------- controls ---------- */
 const ROWS = [
-  ['beam', 'Beam', ['stripe', 'window'], 'eye'], ['frames', 'Frames', ['normal', 'boost'], 'eye'], ['cols', 'Columns', ['auto', '6', '8', '12', '16'], 'eye'], ['way', 'Draw on', [['both', 'both ways'], ['one', 'one way']], 'eye'],
+  ['read', 'Show', ['letters', 'words'], 'eye'],
+   ['beam', 'Beam', ['stripe', 'window'], 'eye'], ['frames', 'Frames', ['normal', 'boost'], 'eye'], ['cols', 'Columns', ['auto', '6', '8', '12', '16'], 'eye'], ['way', 'Draw on', [['both', 'both ways'], ['one', 'one way']], 'eye'],
   ['glass', 'Depth', ['off', 'low', 'high']], ['detail', 'Image rows', ['12', '24', '48'], 'image'], ['arc', 'Arc', ['auto', ['45', '45°'], ['60', '60°'], ['90', '90°']], 'camera'], ['mirror', 'Mirror', ['off', 'on']] ];
 function settings() {
   $('set').innerHTML = ROWS.filter(r => !r[3] || r[3] === S.mode || r[3] === S.src).map(([k, name, o]) => `<div class="row"><span>${name}</span><fieldset><legend class="sr">${name}</legend>${o.map(v => [].concat(v)).map(([v, l = v]) => `<label><input type="radio" name="${k}" value="${v}" ${S[k] === v ? 'checked' : ''}>${l}</label>`).join('')}</fieldset></div>`).join('')
