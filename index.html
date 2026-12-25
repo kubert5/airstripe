@@ -15,8 +15,8 @@
 <style>
 /* Idea: the phone is one column of light, so the whole interface sits on that column's dot grid.
    White only, on black. Solid pixels = active or lit. Pixels cut by scanlines = waiting. */
-@font-face{font-family:Solid;src:url(data:font/woff2;base64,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) format("woff2")}
-@font-face{font-family:Scan;src:url(data:font/woff2;base64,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) format("woff2")}
+@font-face{font-family:Solid;src:url(data:font/woff2;base64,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) format("woff2")}
+@font-face{font-family:Scan;src:url(data:font/woff2;base64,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) format("woff2")}
 :root{color-scheme:dark;--bg:#000;--ink:#fff;--dim:#a3a3a3;--line:#333;--hot:#fff;--g:max(16px,env(safe-area-inset-left,0px))}
 *{box-sizing:border-box;min-width:0;margin:0}
 html,body{height:100%;background:var(--bg)}
@@ -110,7 +110,7 @@ label:has(:focus-visible){outline:2px solid var(--ink);outline-offset:2px}
 <p><b>Dark room.</b> Brightness to maximum. Night Shift and True Tone off.</p>
 <p><b>Lock portrait</b> in Control Center, or the screen turns mid wave.</p>
 <p><b>Screen to the viewer.</b> Grip the bottom edge, thumb off the glass.</p>
-<p id="hEye"><b>By eye:</b> short fast waves, 20 to 30 cm, about three swings a second. Look at one fixed point, not at the phone. The message is spelled letter by letter.</p>
+<p id="hEye"><b>By eye:</b> the whole text hangs in the air and the phone uncovers it. Swing 30 to 40 cm wide, about half a second each way, and look at one fixed point behind the phone. Slower always works, it just uncovers the text bit by bit. Letters doubled? Run Sync, Tune once.</p>
 <p id="hCam" hidden><b>By camera:</b> fix it on a stand. Sweep once so the arc is measured, then open the shutter for 2 to 4 seconds and sweep the same way again. Hold still between sweeps.</p>
 <p id="h120" hidden><b>iPhone Pro:</b> Settings, Apps, Safari, Advanced, Feature Flags, turn off "Prefer Page Rendering Updates near 60fps", restart Safari. It doubles the columns. Brave and Chrome have no such switch and stay at 60.</p>
 <p id="h30" hidden><b>The screen is running at half speed.</b> Turn off Low Power Mode.</p>
@@ -120,20 +120,17 @@ label:has(:focus-visible){outline:2px solid var(--ink);outline-offset:2px}
 <style>
 #run{position:fixed;inset:0;z-index:9;background:#000;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 #run canvas{display:block;width:100%;height:100%}
-#slit{position:absolute;top:0;bottom:0;left:50%;overflow:hidden;contain:strict;transform:translateX(-50%)}
-#mover{transform-origin:0 0;position:absolute;left:50%;top:0;height:100%;width:0;will-change:transform,opacity}
-#mover canvas{position:absolute;top:0;left:0;width:auto;height:100%}
 #hint{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:18px;padding:var(--g);text-align:center;color:#8a8a8a;pointer-events:none;white-space:pre-line}
 #hint strong{font:40px/1.2 Solid;font-weight:400}
 </style>
 <canvas id="glass" aria-hidden="true" hidden></canvas>
-<div id="run" hidden><canvas id="air"></canvas><div id="slit" hidden><div id="mover"></div></div><div id="hint" role="status"><strong></strong><span></span></div></div>
+<div id="run" hidden><canvas id="air"></canvas><div id="hint" role="status"><strong></strong><span></span></div></div>
 
 <script>
 /* ENGINE: no DOM in here. Units: metres, seconds, radians unless noted. */
 const Stripe = (() => {
   const ROWS = 12;                       // twelve dots high, like the 2004 shell
-  const MARGIN = 0.10;                   // share of each swing kept dark at both turning points
+  const MARGIN = 0.07;                   // share of each swing kept dark at both turning points
   const G = {"w": {"A": "01110/10001/10001/11111/10001/10001/10001", "B": "11110/10001/10001/11110/10001/10001/11110", "C": "01111/10000/10000/10000/10000/10000/01111", "D": "11110/10001/10001/10001/10001/10001/11110", "E": "11111/10000/10000/11110/10000/10000/11111", "F": "11111/10000/10000/11110/10000/10000/10000", "G": "01111/10000/10000/10011/10001/10001/01111", "H": "10001/10001/10001/11111/10001/10001/10001", "I": "111/010/010/010/010/010/111", "J": "00001/00001/00001/00001/10001/10001/01110", "K": "10001/10010/10100/11000/10100/10010/10001", "L": "10000/10000/10000/10000/10000/10000/11111", "M": "10001/11011/10101/10101/10001/10001/10001", "N": "10001/11001/11001/10101/10011/10011/10001", "O": "01110/10001/10001/10001/10001/10001/01110", "P": "11110/10001/10001/11110/10000/10000/10000", "Q": "01110/10001/10001/10001/10101/10010/01101", "R": "11110/10001/10001/11110/10100/10010/10001", "S": "01111/10000/10000/01110/00001/00001/11110", "T": "11111/00100/00100/00100/00100/00100/00100", "U": "10001/10001/10001/10001/10001/10001/01110", "V": "10001/10001/10001/10001/01010/01010/00100", "W": "10001/10001/10001/10101/10101/11011/10001", "X": "10001/10001/01010/00100/01010/10001/10001", "Y": "10001/10001/01010/00100/00100/00100/00100", "Z": "11111/00001/00010/00100/01000/10000/11111", "0": "01110/10001/10011/10101/11001/10001/01110", "1": "010/110/010/010/010/010/111", "2": "01110/10001/00001/00110/01000/10000/11111", "3": "11110/00001/00001/01110/00001/00001/11110", "4": "10001/10001/10001/11111/00001/00001/00001", "5": "11111/10000/11110/00001/00001/10001/01110", "6": "01110/10000/10000/11110/10001/10001/01110", "7": "11111/00001/00010/00010/00100/00100/00100", "8": "01110/10001/10001/01110/10001/10001/01110", "9": "01110/10001/10001/01111/00001/00001/01110", ".": "00/00/00/00/00/00/10", ",": "00/00/00/00/00/01/10", "!": "1/1/1/1/1/0/1", "?": "01110/10001/00001/00110/00100/00000/00100", ":": "0/0/1/0/1/0/0", ";": "00/00/01/00/01/01/10", "-": "000/000/000/111/000/000/000", "_": "00000/00000/00000/00000/00000/00000/11111", "+": "000/000/010/111/010/000/000", "/": "00001/00001/00010/00100/01000/10000/10000", "(": "01/10/10/10/10/10/01", ")": "10/01/01/01/01/01/10", "'": "1/1/0/0/0/0/0", "\"": "101/101/000/000/000/000/000", "&": "01100/10010/10100/01000/10101/10010/01101", "@": "01110/10001/10111/10101/10111/10000/01110", "#": "01010/01010/11111/01010/11111/01010/01010", "%": "11001/11001/00010/00100/01000/10011/10011", "*": "00000/10101/01110/11111/01110/10101/00000", "=": "000/000/111/000/111/000/000", "<": "0001/0010/0100/1000/0100/0010/0001", ">": "1000/0100/0010/0001/0010/0100/1000", "×": "00000/10001/01010/00100/01010/10001/00000", "♥": "01010/11111/11111/11111/01110/01110/00100", "★": "00100/00100/11111/01110/01110/11011/10001", "☺": "01010/01010/00000/00000/10001/10001/01110", "↗": "01111/00011/00101/01001/10001/10000/10000", "→": "00000/00100/00010/11111/00010/00100/00000", "←": "00000/00100/01000/11111/01000/00100/00000", "♪": "00110/00101/00100/00100/11100/11100/11000", "°": "010/101/010/000/000/000/000", "·": "0/0/0/1/0/0/0"}, "n": {"A": "0110/1001/1111/1001/1001", "B": "1110/1001/1110/1001/1110", "C": "1111/1000/1000/1000/1111", "D": "1110/1001/1001/1001/1110", "E": "1111/1000/1110/1000/1111", "F": "1111/1000/1110/1000/1000", "G": "1111/1000/1011/1001/1111", "H": "1001/1001/1111/1001/1001", "I": "1/1/1/1/1", "J": "0001/0001/0001/1001/1111", "K": "1001/1010/1100/1010/1001", "L": "1000/1000/1000/1000/1111", "M": "1000001/1100011/1010101/1001001/1000001", "N": "10001/11001/10101/10011/10001", "O": "0110/1001/1001/1001/0110", "P": "1111/1001/1111/1000/1000", "Q": "0110/1001/1001/1011/0111", "R": "1110/1001/1110/1010/1001", "S": "1111/1000/1111/0001/1111", "T": "11111/00100/00100/00100/00100", "U": "1001/1001/1001/1001/1111", "V": "10001/10001/01010/01010/00100", "W": "1000001/1001001/1010101/1100011/1000001", "X": "1001/1001/0110/1001/1001", "Y": "10001/01010/00100/00100/00100", "Z": "1111/0001/0110/1000/1111", "0": "1111/1001/1001/1001/1111", "1": "01/11/01/01/01", "2": "1111/0001/1111/1000/1111", "3": "1111/0001/0111/0001/1111", "4": "1001/1001/1111/0001/0001", "5": "1111/1000/1111/0001/1111", "6": "1111/1000/1111/1001/1111", "7": "1111/0001/0010/0100/0100", "8": "1111/1001/1111/1001/1111", "9": "1111/1001/1111/0001/1111", "-": "000/000/111/000/000", "+": "000/010/111/010/000", "?": "1111/0001/0111/0000/0100", "/": "0001/0001/0010/0100/1000", ".": "0/0/0/0/1", "!": "1/1/1/0/1", ":": "0/1/0/1/0", "'": "1/0/0/0/0"}};
   // Vertical resolution is free, columns are expensive: 5 or 7 row glyphs are stretched to 12.
   const MAP = { 5: [0,0,1,1,1,2,2,3,3,3,4,4], 7: [0,0,1,1,2,3,3,4,5,5,6,6] };
@@ -215,63 +212,62 @@ const Stripe = (() => {
     return m.map((r, i) => r[3] / r[i]);
   }
 
-  /* Swing: tells where the phone is inside a back and forth wave.
-     The accelerometer gives real lateral speed but is noisy. The gyroscope is clean but does not know the
-     arm length. The filter learns the arm length from both, then trusts the gyro as far as the two agree. */
+  /* Swing: where the phone is along its path, at any speed. Slow turning, fast waving, stopping halfway, all the same.
+     Position comes from the gyroscope times the arm length: it hardly drifts and works however slow the hand is.
+     The arm length is learned from the accelerometer whenever the hand moves fast enough to compare the two.
+     Sideways movement without any turning is only visible to the accelerometer, so it is added on top. */
   class Swing {
-    constructor() { this.reset(); }
+    constructor(arm) { this.c0 = arm || [0, .35, -.35]; this.reset(); }
     reset() {
-      Object.assign(this, { t: 0, dt: 1 / 60, a0: 0, va: 0, dc: 0, hp: [0,0,0], w0: null, x: 0, v: 0, turns: 0, S: .32, lo: 0, hi: 0, peak: 0, dir: 0, trust: 0, th: 0, thLo: 0, thHi: 0,
-        R: [[0,0,0],[0,0,0],[0,0,0]], q: [0,0,0], yy: 0, turn: null });
+      Object.assign(this, { t: 0, dt: 1 / 60, a0: 0, va: 0, dc: 0, hp: [0,0,0], w0: null, x: 0, v: 0, acc: 0, th: 0, trust: 1,
+        R: [[0,0,0],[0,0,0],[0,0,0]], q: [0,0,0], yy: 0, turns: 0, S: .4, lo: -.15, hi: .15, thLo: 0, thHi: 0, dir: 0, far: null, turn: null });
     }
     push(t, ax, w) { // t s, ax m/s2 along the short side of the phone, w [x,y,z] rad/s
-      if (!this.t || t - this.t > .25) { this.reset(); this.t = t; this.a0 = ax; this.w0 = w; return; }
+      if (!this.t || t - this.t > .25) { const { x, th, lo, hi, thLo, thHi } = this; this.reset(); if (x) Object.assign(this, { x, th, lo, hi, thLo, thHi }); this.t = t; this.a0 = ax; this.w0 = w; return; }
       const raw = t - this.t; if (raw <= 0) return;
       this.t = t; const dt = this.dt += (Math.min(.05, raw) - this.dt) * (Math.abs(raw - this.dt) > .012 ? 1 : .1);
-      const TAU = .6, k = Math.exp(-dt / TAU);
+      const k = Math.exp(-dt / .6);
       this.dc += (ax - this.dc) * dt / 1.5; ax -= this.dc;  // sensor bias
       this.va = (this.va + (ax + this.a0) / 2 * dt) * k; this.a0 = ax;
       for (let i = 0; i < 3; i++) this.hp[i] = (this.hp[i] + w[i] - this.w0[i]) * k; this.w0 = w;
-      const g = this.hp, f = Math.exp(-dt / 1.2);
+      const g = this.hp, f = Math.exp(-dt / 1.2), c0 = this.c0, PRIOR = 25;
       for (let i = 0; i < 3; i++) { for (let j = 0; j < 3; j++) this.R[i][j] = this.R[i][j] * f + g[i] * g[j]; this.q[i] = this.q[i] * f + g[i] * this.va; }
       this.yy = this.yy * f + this.va * this.va;
-      const tr = this.R[0][0] + this.R[1][1] + this.R[2][2];
-      let vg = 0; this.trust = 0;
-      if (tr > 5) {
-        const A = this.R.map((r, i) => r.map((v, j) => v + (i === j ? tr * .02 + .1 : 0))), c = solve3(A, this.q);
-        vg = c[0]*g[0] + c[1]*g[1] + c[2]*g[2];
-        const ex = c[0]*this.q[0] + c[1]*this.q[1] + c[2]*this.q[2];
-        this.trust = Math.max(0, Math.min(1, ex / (this.yy + 1e-6)));
-      }
-      const v0 = this.v, x0 = this.x;
-      this.v = this.trust * vg + (1 - this.trust) * this.va;
-      this.x += (v0 + this.v) / 2 * dt; this.th -= g[2] * dt;      // th: clockwise lean of the phone as the viewer sees it
-      this.peak = Math.max(this.peak, Math.abs(this.v));
-      if (v0 * this.v < 0) this.onTurn(t - dt * Math.abs(this.v) / (Math.abs(v0) + Math.abs(this.v)), x0, v0);
+      const c = solve3(this.R.map((r, i) => r.map((v, j) => v + (i === j ? PRIOR : 0))), this.q.map((v, i) => v + PRIOR * c0[i]));
+      const left = this.va - (c[0]*g[0] + c[1]*g[1] + c[2]*g[2]), ex = c[0]*this.q[0] + c[1]*this.q[1] + c[2]*this.q[2];
+      this.trust = this.yy > 1.5 ? Math.max(0, Math.min(1, ex / this.yy)) : 1;                 // too slow to compare: gyro alone
+      if (this.trust > .8 && this.yy > 20) for (let i = 0; i < 3; i++) c0[i] += (c[i] - c0[i]) * .01;
+      const v0 = this.v;
+      this.v = c[0]*w[0] + c[1]*w[1] + c[2]*w[2] + left * Math.max(0, Math.min(1, (.8 - this.trust) / .5));
+      this.x += (v0 + this.v) / 2 * dt; this.th -= w[2] * dt;                                  // th: clockwise lean as the viewer sees it
+      this.acc += ((this.v - v0) / dt - this.acc) * .5;
+      this.track(t);
     }
-    onTurn(t, x, v0) {
-      const last = this.turn, dir = Math.sign(v0);
-      if (this.peak < .2) return;                       // tremor, not a wave
-      if (last && dir === last.dir) return;             // wobble at the end of a swing
-      const L = last ? Math.abs(x - last.x) : 0, S = last ? t - last.t : 0;
-      if (last && (L < .03 || S < .07)) return;
-      this.peak = 0;
-      if (!last || S > 1.4) { this.turn = { t, x, dir, th: this.th }; this.turns = 1; return; }
-      const e = this.turns < 4 ? .8 : .35;
-      this.S += (S - this.S) * e;
-      const lo = Math.min(x, last.x), hi = Math.max(x, last.x);
-      this.lo += (lo - this.lo) * (this.turns < 2 ? 1 : e); this.hi += (hi - this.hi) * (this.turns < 2 ? 1 : e);
-      const up = x > last.x, tl = up ? last.th : this.th, th = up ? this.th : last.th, e1 = this.turns < 2 ? 1 : e;
-      this.thLo += (tl - this.thLo) * e1; this.thHi += (th - this.thHi) * e1;
-      this.turn = { t, x, dir, th: this.th }; this.turns++;
+    // A turning point counts once the phone has clearly come back from its farthest spot.
+    track(t) {
+      const x = this.x, F = this.far; if (!F) { this.far = { x, t, th: this.th }; return; }
+      if (!this.dir) { if (Math.abs(x - F.x) > .03) { this.dir = Math.sign(x - F.x); this.turn = { ...F, start: true }; this.far = { x, t, th: this.th }; } return; }
+      if ((x - F.x) * this.dir >= 0) { this.far = { x, t, th: this.th }; return; }
+      if (Math.abs(x - F.x) < .012) return;
+      const last = this.turn, L = Math.abs(F.x - last.x), S = F.t - last.t; this.turn = { ...F }; this.dir = -this.dir; this.far = { x, t, th: this.th };
+      if (last.start) {                                     // the first half swing only shows one end: hang the text from there
+        const s = this.hi - this.lo, l = this.thHi - this.thLo; if (this.dir < 0) { this.hi = F.x; this.lo = F.x - s; this.thHi = F.th; this.thLo = F.th - l; } else { this.lo = F.x; this.hi = F.x + s; this.thLo = F.th; this.thHi = F.th + l; } return; }
+      if (L < .08) return;                                  // small correction of the hand, the text stays where it hangs
+      const n = ++this.turns, up = F.x > last.x, A = up ? last : F, B = up ? F : last;
+      // Once it hangs, the text stays put. It only moves over when the person clearly waves somewhere else or much wider.
+      const off = Math.max(Math.abs(A.x - this.lo), Math.abs(B.x - this.hi)) / (this.hi - this.lo), e = n < 2 ? 1 : n < 3 ? .5 : off > .3 ? .35 : off > .12 ? .15 : .08;
+      this.S = S < 1.2 ? this.S + (S - this.S) * (n < 3 ? .8 : .4) : S;
+      this.lo += (A.x - this.lo) * e; this.hi += (B.x - this.hi) * e; this.thLo += (A.th - this.thLo) * e; this.thHi += (B.th - this.thHi) * e;
     }
-    // Where the phone will be `lead` seconds after t, treating the wave as an oscillator.
-    pose(t, lead, far) {   // far: allow a longer look ahead, used to plan a whole animation
-      if (this.turns < 3 || t - this.turn.t > Math.max(.6, this.S * 2.2)) return null;
-      const w = Math.PI / this.S, A = Math.max(.01, (this.hi - this.lo) / 2), X = this.x - (this.hi + this.lo) / 2;
-      const h = Math.min(far ? .5 : .19, Math.max(-.05, t - this.t + lead - Math.atan(1 / (w * .6)) / w)), c = Math.cos(w * h), s = Math.sin(w * h);
-      const xp = X * c + this.v / w * s, vp = this.v * c - X * w * s, lean = Math.max(-.9, Math.min(.9, (this.thHi - this.thLo) / 2));
-      return { lean, th: lean * Math.max(-1, Math.min(1, xp / A)), p: (xp / A + 1) / 2, speed: vp / (2 * A), dir: Math.sign(vp), span: 2 * A, turns: this.turns, S: this.S };
+    // Where the phone is `lead` seconds after t. In a steady wave it is treated as an oscillator, otherwise it just keeps going.
+    pose(t, lead, steady) {
+      if (!this.t || t - this.t > .4) return null;
+      const beat = this.turns > 2 && this.S < .9 && t - this.turn.t < this.S * 1.7 + .05; if (steady && !beat) return null;
+      const mid = (this.hi + this.lo) / 2, A = Math.max(.04, (this.hi - this.lo) / 2), X = this.x - mid, h = Math.min(.19, Math.max(-.05, t - this.t + lead));
+      let xp, vp; if (beat) { const w = Math.PI / this.S, c = Math.cos(w * h), s = Math.sin(w * h); xp = X * c + this.v / w * s; vp = this.v * c - X * w * s; }
+      else { xp = X + this.v * h; vp = this.v; }
+      const lean = Math.max(-.9, Math.min(.9, (this.thHi - this.thLo) / 2));
+      return { beat, lean, th: lean * Math.max(-1.3, Math.min(1.3, xp / A)), p: (xp / A + 1) / 2, v: vp, dir: Math.sign(vp) || 1, span: 2 * A, turns: this.turns, S: this.S };
     }
   }
 
@@ -315,20 +311,12 @@ const Stripe = (() => {
   }
   const zone = pose => ({ u: (pose.p - MARGIN) / (1 - 2 * MARGIN), speed: pose.speed / (1 - 2 * MARGIN) });
 
-  /* What to light for one frame of a wave. Each column is shifted sideways on the screen so it lands on its own
-     fixed spot in the air, instead of wherever the phone happened to be when the frame came. */
-  function beam(mode, pose, T, n, prev) {
-    const z = zone(pose), pitch = pose.span * (1 - 2 * MARGIN) / n, at = c => (c + .5 - z.u * n) * pitch;
-    const alpha = Math.max(.12, Math.sqrt(Math.max(0, 1 - (2 * pose.p - 1) ** 2)));   // slow ends would look brighter
-    let cs;
-    if (mode === 'window') cs = Array.from({ length: n }, (_, i) => i);
-    else {
-      cs = columns(z.u, z.speed, T, n);
-      if (prev && prev.dir === pose.dir && prev.turns === pose.turns && cs.length) // never skip a column
-        for (let c = prev.c + pose.dir, k = 0; k < 3 && c >= 0 && c < n && (cs[0] - c) * pose.dir > 0; c += pose.dir, k++) if (!cs.includes(c)) cs.push(c);
-    }
-    const lead = cs.length ? (pose.dir > 0 ? Math.max(...cs) : Math.min(...cs)) : prev && prev.turns === pose.turns ? prev.c : (pose.dir > 0 ? -1 : n);
-    return { list: cs.map(c => [c, at(c)]), pitch, alpha, prev: { c: lead, dir: pose.dir, turns: pose.turns } };
+  /* The whole text hangs still in the air across the swing. The phone is a window sliding past it: every frame shows exactly
+     the part that is behind the screen right now. Returns [column, offset from the middle of the screen in metres]. */
+  function beam(pose, n) {
+    const pitch = pose.span * (1 - 2 * MARGIN) / n, x = (pose.p - .5) * pose.span, list = [];
+    for (let c = 0; c < n; c++) list.push([c, (c + .5 - n / 2) * pitch - x]);
+    return { list, pitch, alpha: pose.beat ? Math.max(.25, Math.sqrt(Math.max(0, 1 - (2 * pose.p - 1) ** 2))) : 1 };   // a fast wave lingers at its ends, dim it there
   }
 
   return { ROWS, MARGIN, letters, dots7, arcFit, beam, bitmap, glyph, pages, fit, Swing, Arc, columns, zone };
@@ -338,9 +326,8 @@ const Stripe = (() => {
 <script>
 {
 const $ = id => document.getElementById(id), KEY = 'airstripe1';
-const S = { src:'text', mode:'eye', text:'Hi ♥', frames:'normal', glass:'high', ok:false, beam:'window', way:'both', read:'letters', tuned:false, set:10, cols:'auto', arc:'auto', detail:'24', mirror:'off', sync:45, thr:50, inv:false, dit:false, img:'', swing:0 };
-const NEW = { beam:'window', way:'both', read:'letters', frames:'normal', cols:'auto', tuned:false, set:10 };   // settings saved by older versions
-const boot = saved => { try { const o = JSON.parse(localStorage.getItem(KEY) || '{}'); Object.assign(S, o, o.set === 10 ? {} : NEW); } catch {} if (saved?.set === 10) Object.assign(S, saved); init(); };
+const S = { src:'text', mode:'eye', text:'Hi ♥', glass:'high', ok:false, tuned:false, set:11, arm:null, arc:'auto', detail:'24', mirror:'off', sync:45, thr:50, inv:false, dit:false, img:'', swing:0 };
+const boot = saved => { try { const o = JSON.parse(localStorage.getItem(KEY) || '{}'); for (const k in S) if (k in o && k !== 'set') S[k] = o[k]; } catch {} if (saved?.set === 11) Object.assign(S, saved); init(); };
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} };
 
 /* ---------- refresh rate ---------- */
@@ -353,13 +340,11 @@ function rate() { $('hz').textContent = hz + ' Hz'; $('h120').hidden = hz !== 60
 /* ---------- message to dots ---------- */
 let picture = null, frames = [];              // frames: one bitmap per swing page
 const clean = s => s.replace(/[❤♡💕💖]\uFE0F?/gu, '♥').replace(/[⭐🌟☆]\uFE0F?/gu, '★').replace(/[🙂😀😊😁😃]/gu, '☺').replace(/[“”„]/g, '"').replace(/[’‘]/g, "'").replace(/[–—]/g, '-').replace(/\uFE0F/g, '');
-const boost = () => S.frames === 'boost', rateNow = () => boost() ? Math.max(120, hz) : hz;
-const auto = () => S.cols === 'auto' ? Stripe.fit(S.swing || .32, rateNow()) : +S.cols;
-function build(n = auto()) {
-  if (S.src === 'image' && picture) frames = [dots(S.mode === 'eye' ? n : 0)];
-  else { const t = S.src === 'image' ? '♥' : clean(S.text); frames = S.mode === 'eye' ? S.read === 'letters' ? Stripe.letters(t) : Stripe.pages(t, n, true) : Stripe.pages(t, 0, false); }
-  if (!frames.length) frames = [Stripe.bitmap(S.mode === 'eye' ? n : 8, Stripe.ROWS)];
-  if (page >= frames.length) page = 0;
+// The whole text, always at once. No pages, no timer: only the movement uncovers it.
+function build() {
+  const eye = S.mode === 'eye', t = S.src === 'image' ? '♥' : clean(S.text);
+  frames = S.src === 'image' && picture ? [dots(0)] : Stripe.pages(t, 0, eye);
+  if (!frames.length) frames = [Stripe.bitmap(8, Stripe.ROWS)];
   caption();
 }
 const BAYER = [0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5];
@@ -377,11 +362,10 @@ function dots(n) {
 let arcSeen = 0; const secs = b => Math.max(.8, 2 * b.cols / hz);
 function caption() {
   const b = frames[0];
-  $('cap').textContent = S.mode === 'eye' ? (S.read === 'letters' && S.src === 'text' ? '1 letter a swing' : b.cols + ' columns a swing') : (arcSeen ? Math.round(arcSeen) + '° sweep' : 'Measures your sweep');
+  $('cap').textContent = S.mode === 'eye' ? b.cols + ' dots wide' : (arcSeen ? Math.round(arcSeen) + '° sweep' : 'Measures your sweep');
   $('dump').hidden = !dump; $('note').hidden = !note; $('note').textContent = note;
-  $('chips').replaceChildren(...(S.mode === 'eye' && frames.length > 1 ? frames.map((f, i) => { if (f.blank) { const g = document.createElement('i'); return g; } const e = document.createElement('span'); e.textContent = f.label; e.className = i === page ? 'on' : ''; return e; }) : []));
 }
-const chip = () => [...$('chips').children].forEach((e, i) => { e.className = i === page ? 'on' : ''; if (i === page && e.tagName === 'SPAN' && $('chips').scrollWidth > $('chips').clientWidth) $('chips').scrollLeft = e.offsetLeft - $('chips').offsetLeft; });
+
 
 /* ---------- stage: the stripe writes the message, dots stay as an afterglow ---------- */
 let note = '', dump = '', page = 0, W = 0, H = 0, mem = new Float32Array(0), gridKey = '', hand = null, phase = 0, prevC = -1;
@@ -392,13 +376,12 @@ stage.addEventListener('pointermove', e => { if (hand !== null) hand = e.offsetX
 for (const k of ['pointerup', 'pointercancel', 'pointerleave']) stage.addEventListener(k, () => hand = null);
 function drawStage(dt, x = sx) {                  // everything in whole panel pixels
   if (!W || !frames.length) return;
-  const b = frames[page], n = b.cols, m = b.rows, squash = b.ar ? b.ar * m / n : S.mode === 'eye' ? 2 : 1;  // dot width to height in the air
+  const b = frames[page], n = b.cols, m = b.rows, squash = b.ar ? b.ar * m / n : 1;  // dot width to height in the air
   const room = Math.floor((W - 14) / n), ch = [6, 3, 2, 1].find(c => c * m <= H - 3 && room >= c * squash * .7) || 3, cw = Math.max(ch, Math.min(room, Math.round(ch * squash)));   // 3 cells = one beam line
   const gc = Math.max(n + 2, Math.ceil(W / cw) + 2), oc = Math.floor((gc - n) / 2), or = Math.max(0, Math.ceil((H / ch - m) / 2)), gr = m + 2 * or;
   const key = [gc, gr, n, m].join(); if (key !== gridKey) { gridKey = key; mem = new Float32Array(gc * gr); prevC = -1; }
-  const lit = (c, r) => c >= oc && c < oc + n && r >= or && r < or + m && b.d[(r - or) * n + c - oc], was = Math.floor(phase), run1 = still.matches && hand === null;
+  const lit = (c, r) => c >= oc && c < oc + n && r >= or && r < or + m && b.d[(r - or) * n + c - oc], run1 = still.matches && hand === null;
   if (!run1 && hand === null) phase += dt / (S.mode === 'eye' ? 1.1 : Math.max(2.2, n / 30));
-  if (Math.floor(phase) !== was && Math.floor(phase) % 2 === 0 && frames.length > 1) { page = (page + 1) % frames.length; chip(); return drawStage(0, x); }
   const over = Math.max(0, n * cw - W + 16), f = run1 ? 0 : hand !== null ? hand / W : .5 - .5 * Math.cos(phase * Math.PI);   // long lines slide under the stripe
   const x0 = Math.round(W / 2 - (oc + n / 2) * cw + (over ? over * (.5 - f) : 0)), y0 = Math.floor((H - gr * ch) / 6) * 3;
   let pos = null;
@@ -424,7 +407,7 @@ const PAGE = 'https://claude.ai/artifact/PHsG67cUKApexVUAfSELwP', LINK = hosted 
 const flag = v => { try { return v === undefined ? sessionStorage.getItem('airstripe-asked') : v ? sessionStorage.setItem('airstripe-asked', 1) : sessionStorage.removeItem('airstripe-asked'); } catch {} };
 const permReady = hosted ? Promise.resolve(claude.use('permissions')).then(async p => { perm = p; granted = (await stateOf()) === 'granted'; if (flag()) { flag(false); fail('Ready. Press the white button now and allow motion in the iPhone popup.'); } return p; }).catch(() => null) : Promise.resolve(null);
 async function stateOf() { try { return await perm?.state?.('motion'); } catch { return undefined; } }
-const swing = new Stripe.Swing(); let arc = new Stripe.Arc(0), run = null;
+const swing = new Stripe.Swing(); let arc = new Stripe.Arc(0), run = null;   // S.arm keeps the arm length learned in earlier waves
 function motion(e) {
   const r = e.rotationRate, a = e.acceleration; if (!r || r.alpha === null) return;
   const t = performance.now() / 1000; heard = t; if (!S.ok) { S.ok = true; save(); }
@@ -443,7 +426,7 @@ const wait = (p, ms) => Promise.race([p, new Promise(r => setTimeout(r, ms, null
    2. iOS must let the site use motion (DeviceMotionEvent.requestPermission, only straight from a tap)
    Trap: if lock 1 is closed, Safari answers lock 2 with "denied" at once and shows no popup. A real refusal takes a person
    longer than a blink, so a fast "denied" inside a frame means lock 1, whatever claude.ai reports. */
-const framed = (() => { try { return self !== top; } catch { return true; } })(), VERSION = 10;
+const framed = (() => { try { return self !== top; } catch { return true; } })(), VERSION = 11;
 const tries = v => { try { if (v === undefined) return +sessionStorage.getItem('airstripe-tries') || 0; sessionStorage.setItem('airstripe-tries', v); } catch {} return 9; };
 let trace = '', cancelled = false;
 async function openFrame() { // lock 1. Ends in a reload, or in a message
@@ -497,18 +480,18 @@ function phosphor(r) {
 const fitAir = () => { const r = Math.min(3, Math.max(1, Math.round(devicePixelRatio || 1))); aw = innerWidth; ah = innerHeight; air.width = aw * r; air.height = ah * r; ax.setTransform(r, 0, 0, r, 0, 0); ray = phosphor(r); };
 addEventListener('resize', () => run && fitAir());
 function open(test) {
-  const mode = test ? 'eye' : S.mode; build(); swing.reset(); page = 0;
-  run = { mode, test, n: auto(), t: 0, since: performance.now(), pageAt: 0, turn: 0, prev: null, best: 0, fr: 0, pass: 0, rec: [], seen2: 0, lo: -20, hi: 150, fine: false };
+  const mode = test ? 'eye' : S.mode; build(); if (S.arm?.length === 3) swing.c0 = [...S.arm]; swing.reset(); swing.x = 0; swing.far = null; page = 0;
+  run = { mode, test, t: 0, since: performance.now(), pageAt: 0, turn: 0, prev: null, best: 0, fr: 0, pass: 0, rec: [], seen2: 0, lo: -20, hi: 150, fine: false };
   if (mode === 'camera') arc = new Stripe.Arc(S.arc === 'auto' ? 0 : +S.arc);
   $('run').hidden = false; $('app').inert = true; fitAir(); say('', '');
   try { navigator.wakeLock?.request('screen').then(l => { if (run) lock = l; else l.release(); }, () => {}); } catch {}
   try { $('run').requestFullscreen?.()?.catch?.(() => {}); } catch {}
 }
 function stop() {
-  if (!run) return; if (run.mode === 'eye' && run.best) { S.swing = run.best; save(); }
+  if (!run) return; if (run.mode === 'eye' && run.best) { S.arm = swing.c0.map(v => +v.toFixed(3)); save(); }
   if (run.mode === 'eye' && run.best) note = `${(1 / run.best).toFixed(1)}/s ${Math.round(run.span * 100)} cm ${Math.round(run.deg || 0)}° ${Math.round(run.fr / Math.max(.1, (performance.now() - run.since) / 1000))} fps`;
   if (run.rec.length > 60) { const z = run.rec; dump = 'AIRSTRIPE v' + VERSION + ' ' + JSON.stringify({ hz, fps: Math.round(run.fr / Math.max(.1, (performance.now() - run.since) / 1000)), sync: S.sync, tuned: S.tuned, mode: run.mode, test: !!run.test, turns: run.turn, w: innerWidth, h: innerHeight, dpr: devicePixelRatio }) + ' ' + z.map((q, i) => (i ? [q[0] - z[i - 1][0], ...q.slice(1)] : [0, ...q.slice(1)]).join(' ')).join(','); }
-  unhang(); run = null; $('run').hidden = true; $('app').inert = false; if (arc.sweeps && arc.arc) arcSeen = arc.arc; lock?.release?.(); lock = null; if (document.fullscreenElement) document.exitFullscreen?.().catch(() => {}); page = 0; build();
+  run = null; $('run').hidden = true; $('app').inert = false; if (arc.sweeps && arc.arc) arcSeen = arc.arc; lock?.release?.(); lock = null; if (document.fullscreenElement) document.exitFullscreen?.().catch(() => {}); page = 0; build();
 }
 let tap = 0;
 $('run').addEventListener('pointerdown', e => { e.preventDefault(); if (!run) return; const now = performance.now();
@@ -525,26 +508,6 @@ function column(b, c, x, w, alpha, tall) { // tall: upright text by eye, dots gr
   const h = (tall || ah) / b.rows, y0 = tall ? -tall / 2 : 0, C = S.mirror === 'on' ? b.cols - 1 - c : c, lit = r => r < b.rows && b.d[r * b.cols + C]; ax.globalAlpha = alpha;
   for (let r = 0; r < b.rows; r++) if (lit(r)) { if (!tall) { ax.fillRect(x - w / 2, r * h + h * .12, w, h * .76); continue; } const a = r; while (lit(r + 1)) r++; ax.fillRect(x - w / 2, y0 + a * h, w, (r + 1 - a) * h); }
   ax.globalAlpha = 1; }
-/* Boost: scripts are held at 60 per second, the compositor is not. So the message hangs behind a narrow slit and the
-   compositor gets the next quarter second of counter motion in advance. The script only corrects it when it drifts. */
-const slit = $('slit'), mover = $('mover'), CELL = 24; let plan = null;
-function hang(b) { if (plan?.b === b) return; const r = 2, c = document.createElement('canvas'); c.width = b.cols * CELL * r; c.height = Math.round(ah * r); c.style.width = b.cols * CELL + 'px';
-  const x = c.getContext('2d'), h = c.height / b.rows; x.fillStyle = '#fff'; for (let q = 0; q < b.cols; q++) { const C = S.mirror === 'on' ? b.cols - 1 - q : q; for (let i = 0; i < b.rows; i++) if (b.d[i * b.cols + C]) x.fillRect((q + .25) * CELL * r, (i + .12) * h, CELL * r * .5, h * .76); }
-  mover.replaceChildren(c); plan = { b, an: null, until: 0, at: null, made: 0 }; }
-function unhang() { plan?.an?.cancel(); plan = null; slit.hidden = true; mover.replaceChildren(); }
-function float(b, now, lead) {
-  hang(b); const p = swing.pose(now, lead); if (!p) return;
-  const px = 1000 * MM, k = (1 - 2 * Stripe.MARGIN) * p.span * px / b.cols / CELL, shift = q => (.5 - q.p) * p.span * px - b.cols * CELL * k / 2, G0 = Stripe.arcFit(p, ah / px); run.deg = G0.deg;
-  slit.hidden = false; const w = Math.round(Math.max(24, Math.min(aw, 1.25 * Math.PI / p.S * p.span / 2 / 60 * px))); if (Math.abs((plan.w || 0) - w) > 6) { plan.w = w; slit.style.width = w + 'px'; }
-  const off = plan.at ? Math.abs(plan.at(now) - shift(p)) : 1e9, stale = plan.until - now < .06 || plan.dirs !== p.turns;
-  if (now - plan.made < .03 || (!stale && off < CELL * k * .2)) return;
-  const D = .25, M = 24, xs = [], fr = []; for (let i = 0; i <= M; i++) { const q = swing.pose(now, lead + D * i / M, true), x = shift(q); xs.push(x);
-    const G = Stripe.arcFit(q, ah / px), m = G.tall * px / ah;
-    fr.push({ transform: `translateY(${ah / 2}px) rotate(${(-G.th).toFixed(4)}rad) translate(${x.toFixed(2)}px, ${(-G.y * px - ah * m / 2).toFixed(2)}px) scale(${k.toFixed(4)}, ${m.toFixed(4)})`, opacity: S.way === 'one' && q.dir < 0 ? 0 : Math.max(.35, Math.sqrt(Math.max(0, 1 - (2 * q.p - 1) ** 2))) }); }
-  const old = plan.an; plan.an = mover.animate(fr, { duration: D * 1000, fill: 'both', easing: 'linear' }); old?.cancel();
-  plan.at = t => { const f = Math.max(0, Math.min(M, (t - now) / D * M)), i = Math.min(M - 1, Math.floor(f)); return xs[i] + (xs[i + 1] - xs[i]) * (f - i); };
-  plan.made = now; plan.until = now + D; plan.dirs = p.turns; plan.count = (plan.count || 0) + 1;
-}
 /* Tune: how long does this phone need from moving to showing? Every height of the screen tries another delay. A wrong delay
    puts the line left of its place on one swing and right of it on the way back, so the eye sees two leaning lines that cross.
    They cross at the height whose delay is true. The person taps there. */
@@ -556,7 +519,7 @@ function tune(now, p, T) {
     return say('Tap', 'the height where the two lines crossed.\n\nNot sure? Just wave again.'); }
   say('', ''); const px = 1000 * MM, F = Stripe.arcFit(p, ah / px), h = ah / 24;
   ax.save(); ax.translate(aw / 2, ah / 2); ax.rotate(-F.th); ax.translate(0, -ah / 2);
-  for (let q = 0; q < 24; q++) { const z = swing.pose(now, delayAt((q + .5) / 24) / 1000 + (T - 1 / 60) / 2); if (!z) continue; const x = (.5 - z.p) * z.span * px; if (Math.abs(x) < aw * .7) ax.fillRect(x - 13, q * h, 26, h * (q % 4 === 3 ? .55 : .95)); }
+  for (let q = 0; q < 24; q++) { const z = swing.pose(now, delayAt((q + .5) / 24) / 1000 + (T - 1 / 60) / 2, true); if (!z) continue; const x = (.5 - z.p) * z.span * px; if (Math.abs(x) < aw * .7) ax.fillRect(x - 13, q * h, 26, h * (q % 4 === 3 ? .55 : .95)); }
   ax.restore();
 }
 function drawAir(ms) {
@@ -574,32 +537,20 @@ function drawAir(ms) {
     for (const c of Stripe.columns(u, v, T, b.cols)) column(b, c, aw / 2, Math.min(aw * .3, ah / b.rows * .76), 1);
     return;
   }
-  const p = swing.pose(now, lead);
+  const p = swing.pose(now, lead, run.test);
   if (run.test) return tune(now, p, T);
-  if (!p) { run.prev = null; if (plan) unhang(); return say('Wave', (run.hello ? run.hello + '\n\n' : '') + 'Left and right, short and fast\n\nDouble tap to stop'); }
+  if (!p) return say('Reveal', (run.hello ? run.hello + '\n\n' : '') + 'Waiting for the motion sensor\n\nDouble tap to stop');
+  if (p.turns > 2) { run.turn = p.turns; run.best = p.S; run.span = p.span; }
   say('', '');
-  if (p.turns !== run.turn) {                       // pages change only at a turning point, in the dark
-    run.turn = p.turns; if (p.turns > 6) { run.best = p.S; run.span = p.span; }
-    if (p.dir < 0 || S.way === 'both') {   // count passes that were lit, change the letter while it is dark
-      run.pass += S.way === 'both' ? .5 : 1; const f = frames[page], need = f.blank ? 1 : 3;
-      if (frames.length > 1 && run.pass >= need) { run.pass = 0; page = (page + 1) % frames.length;
-        if (S.cols === 'auto' && S.read !== 'letters') { const n = Stripe.fit(p.S, rateNow()); if (Math.abs(n - run.n) > Math.max(1, run.n * .2)) { run.n = n; build(n); } } }
-    }
-  }
-  const b = frames[page];
-  if (boost() && !run.test) return float(b, now, lead);
-  const B = Stripe.beam(S.beam, p, T, b.cols, run.prev); run.prev = B.prev;
-  if (S.way === 'one' && p.dir < 0) return;
+  const b = frames[0], B = Stripe.beam(p, b.cols), px = 1000 * MM, F = Stripe.arcFit(p, ah / px); run.deg = F.deg;
   // a stroke grows by the way the hand travels in one frame, so it is drawn thinner by as much: holes in letters stay open
-  const px = 1000 * MM, w = (S.beam === 'window' ? Math.min(B.pitch * Math.max(.32, Math.min(.85, 1.25 - Math.PI / p.S * p.span / 2 * T / B.pitch)), .030) : Math.min(B.pitch * .5, .014)) * px, F = Stripe.arcFit(p, ah / px); run.deg = F.deg;
-  ax.save(); ax.translate(aw / 2, ah / 2); ax.rotate(-F.th); ax.translate(0, -F.y * px);   // the page stays upright in the air while the phone leans and drops
-  for (const [c, off] of B.list) column(b, c, off * px, w, B.alpha, F.tall * px); ax.restore();
+  const w = B.pitch * Math.max(.38, Math.min(.92, 1.2 - Math.abs(p.v) * T / B.pitch)) * px;
+  ax.save(); ax.translate(aw / 2, ah / 2); ax.rotate(-F.th); ax.translate(0, -F.y * px);   // the text stays upright in the air while the phone leans and drops
+  for (const [c, off] of B.list) if (Math.abs(off * px) < aw) column(b, c, off * px, w, B.alpha, F.tall * px); ax.restore();
 }
 
 /* ---------- controls ---------- */
 const ROWS = [
-  ['read', 'Show', ['letters', 'words'], 'eye'],
-   ['beam', 'Beam', ['stripe', 'window'], 'eye'], ['cols', 'Columns', ['auto', '6', '8', '12', '16'], 'eye'], ['way', 'Draw on', [['both', 'both ways'], ['one', 'one way']], 'eye'],
   ['glass', 'Depth', ['off', 'low', 'high']], ['detail', 'Image rows', ['12', '24', '48'], 'image'], ['arc', 'Arc', ['auto', ['45', '45°'], ['60', '60°'], ['90', '90°']], 'camera'], ['mirror', 'Mirror', ['off', 'on']] ];
 function settings() {
   $('set').innerHTML = ROWS.filter(r => !r[3] || r[3] === S.mode || r[3] === S.src).map(([k, name, o]) => `<div class="row"><span>${name}</span><fieldset><legend class="sr">${name}</legend>${o.map(v => [].concat(v)).map(([v, l = v]) => `<label><input type="radio" name="${k}" value="${v}" ${S[k] === v ? 'checked' : ''}>${l}</label>`).join('')}</fieldset></div>`).join('')
@@ -633,7 +584,7 @@ $('file').addEventListener('change', async e => { const f = e.target.files[0]; e
   i.onerror = () => { URL.revokeObjectURL(u); fail('This file could not be read as an image.'); }; i.src = u; });
 $('thr').addEventListener('input', e => { S.thr = +e.target.value; save(); build(); });
 for (const k of ['inv', 'dit']) $(k).addEventListener('click', () => { S[k] = !S[k]; save(); view(); });
-$('start').addEventListener('click', () => start(S.mode === 'eye' && !S.tuned));     // the first wave measures the screen delay
+$('start').addEventListener('click', () => start(false));
 $('dump').addEventListener('click', async e => { try { await navigator.clipboard.writeText(dump); e.target.textContent = 'Copied. Paste it in the chat'; } catch { e.target.textContent = 'Copy failed'; } setTimeout(() => e.target.textContent = 'Copy wave data', 2500); });
 
 /* PANEL. The page is rasterised to a coarse pixel panel (1 cell = 2 css px). A shader shows it as an old flat colour
