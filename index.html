@@ -15,8 +15,8 @@
 <style>
 /* Idea: the phone is one column of light, so the whole interface sits on that column's dot grid.
    White only, on black. Solid pixels = active or lit. Pixels cut by scanlines = waiting. */
-@font-face{font-family:Solid;src:url(data:font/woff2;base64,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) format("woff2")}
-@font-face{font-family:Scan;src:url(data:font/woff2;base64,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) format("woff2")}
+@font-face{font-family:Solid;src:url(data:font/woff2;base64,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) format("woff2")}
+@font-face{font-family:Scan;src:url(data:font/woff2;base64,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) format("woff2")}
 :root{color-scheme:dark;--bg:#000;--ink:#fff;--dim:#a3a3a3;--line:#333;--hot:#fff;--g:max(16px,env(safe-area-inset-left,0px))}
 *{box-sizing:border-box;min-width:0;margin:0}
 html,body{height:100%;background:var(--bg)}
@@ -110,7 +110,7 @@ label:has(:focus-visible){outline:2px solid var(--ink);outline-offset:2px}
 <p><b>Dark room.</b> Brightness to maximum. Night Shift and True Tone off.</p>
 <p><b>Lock portrait</b> in Control Center, or the screen turns mid wave.</p>
 <p><b>Screen to the viewer.</b> Grip the bottom edge, thumb off the glass.</p>
-<p id="hEye"><b>By eye:</b> the whole text hangs in the air and the phone uncovers it. Swing 30 to 40 cm wide, about half a second each way, and look at one fixed point behind the phone. Slower always works, it just uncovers the text bit by bit. Letters doubled? Run Sync, Tune once.</p>
+<p id="hEye"><b>By eye:</b> the whole text hangs in the air and the phone uncovers it. Swing as wide as the line under the preview says, about half a second each way, and look at one fixed point behind the phone. Slower always works, it just uncovers the text bit by bit. Letters doubled? Run Sync, Tune once.</p>
 <p id="hCam" hidden><b>By camera:</b> fix it on a stand. Sweep once so the arc is measured, then open the shutter for 2 to 4 seconds and sweep the same way again. Hold still between sweeps.</p>
 <p id="h120" hidden><b>iPhone Pro:</b> Settings, Apps, Safari, Advanced, Feature Flags, turn off "Prefer Page Rendering Updates near 60fps", restart Safari. It doubles the columns. Brave and Chrome have no such switch and stay at 60.</p>
 <p id="h30" hidden><b>The screen is running at half speed.</b> Turn off Low Power Mode.</p>
@@ -188,14 +188,13 @@ const Stripe = (() => {
     });
   }
 
-  // One letter per swing. The only thing that stays readable with a real hand and an unknown screen delay.
-  // A dark beat separates words, double letters and the end of the message.
-  function letters(text) {
-    const out = [], blank = () => { const b = bitmap(8, ROWS); b.blank = true; b.label = ''; return b; }, words = text.toUpperCase().normalize('NFC').split(/\s+/).filter(Boolean);
-    words.forEach((word, i) => { let before = ''; if (i) out.push(blank());
-      for (const ch of word) { if (ch === before) out.push(blank()); out.push(pages(ch, 8, true)[0]); before = ch; } });
-    if (out.length > 1) out.push(blank());
-    return out;
+  // Text for the eye: the same 5 x 7 letters as the interface, one dot per stroke in both directions, two dots between letters.
+  function line(text) {
+    const it = []; let x = 0, acc = false;
+    for (const ch of text.trim().toUpperCase().normalize('NFC')) { const g = dots7(ch); if (!g) { x += 3; continue; } if (g.runs.some(q => q[0] < 0)) acc = true; it.push([x, g]); x += g.w + 2; }
+    const up = acc ? 3 : 0, b = bitmap(Math.max(1, x - 2), 7 + up);
+    for (const [o, g] of it) for (const [r, c, n] of g.runs) for (let i = 0; i < n; i++) if (r + up >= 0) b.d[(r + up) * b.cols + o + c + i] = 1;
+    return b;
   }
 
   // How many columns one swing can carry: mid swing the hand crosses about 0.7 of a column per frame at most. More than 12 blur
@@ -267,7 +266,7 @@ const Stripe = (() => {
       let xp, vp; if (beat) { const w = Math.PI / this.S, c = Math.cos(w * h), s = Math.sin(w * h); xp = X * c + this.v / w * s; vp = this.v * c - X * w * s; }
       else { xp = X + this.v * h; vp = this.v; }
       const lean = Math.max(-.9, Math.min(.9, (this.thHi - this.thLo) / 2));
-      return { beat, lean, th: lean * Math.max(-1.3, Math.min(1.3, xp / A)), p: (xp / A + 1) / 2, v: vp, dir: Math.sign(vp) || 1, span: 2 * A, turns: this.turns, S: this.S };
+      return { beat, lean, p: (xp / A + 1) / 2, v: vp, dir: Math.sign(vp) || 1, span: 2 * A, turns: this.turns, S: this.S };
     }
   }
 
@@ -302,24 +301,18 @@ const Stripe = (() => {
     for (let i = Math.ceil(c - half - .5); i + .5 < c + half; i++) if (i >= 0 && i < n) out.push(i);
     return out.length ? out : [Math.floor(c)];
   }
-  /* Geometry of the swing. The phone rides on an arc: it leans by th and drops at both ends. Returns the lean, how far the phone
-     sits below its highest point, and the tallest upright text that stays on a screen of height h (metres) all along the arc. */
-  function arcFit(pose, h) {
-    const A = pose.span / 2, a = pose.lean, e = Math.abs(a) * (1 - 2 * MARGIN), R = Math.abs(a) > .03 ? A / a : 0;   // R < 0: pivot above
-    const drop = th => R ? R * (1 - Math.cos(th)) : 0, D = drop(e), tall = Math.max(h * .45, h * Math.cos(e) - Math.abs(D));
-    return { th: pose.th, y: drop(pose.th) - D / 2, tall, deg: Math.abs(a) * 2 * 180 / Math.PI };
-  }
   const zone = pose => ({ u: (pose.p - MARGIN) / (1 - 2 * MARGIN), speed: pose.speed / (1 - 2 * MARGIN) });
 
-  /* The whole text hangs still in the air across the swing. The phone is a window sliding past it: every frame shows exactly
-     the part that is behind the screen right now. Returns [column, offset from the middle of the screen in metres]. */
-  function beam(pose, n) {
-    const pitch = pose.span * (1 - 2 * MARGIN) / n, x = (pose.p - .5) * pose.span, list = [];
-    for (let c = 0; c < n; c++) list.push([c, (c + .5 - n / 2) * pitch - x]);
-    return { list, pitch, alpha: pose.beat ? Math.max(.25, Math.sqrt(Math.max(0, 1 - (2 * pose.p - 1) ** 2))) : 1 };   // a fast wave lingers at its ends, dim it there
+  /* The whole text hangs still in the air along the curve of the swing. The phone is a window sliding past it: every frame shows
+     exactly the part that is behind the screen right now. Dots have one fixed size in metres, whatever the hand does.
+     Returns [column, metres from the middle of the screen, its tilt]: on a curve the neighbours fan out a little. */
+  function beam(pose, n, pitch) {
+    const x = (pose.p - .5) * pose.span, bend = Math.max(-4, Math.min(4, pose.lean / (pose.span / 2))), list = [];
+    for (let c = 0; c < n; c++) { const d = (c + .5 - n / 2) * pitch - x; list.push([c, d, d * bend]); }
+    return { list, bend, alpha: pose.beat ? Math.max(.25, Math.sqrt(Math.max(0, 1 - (2 * pose.p - 1) ** 2))) : 1 };   // a fast wave lingers at its ends, dim it there
   }
 
-  return { ROWS, MARGIN, letters, dots7, arcFit, beam, bitmap, glyph, pages, fit, Swing, Arc, columns, zone };
+  return { ROWS, MARGIN, line, dots7, beam, bitmap, glyph, pages, fit, Swing, Arc, columns, zone };
 })();
 
 </script>
@@ -340,10 +333,13 @@ function rate() { $('hz').textContent = hz + ' Hz'; $('h120').hidden = hz !== 60
 /* ---------- message to dots ---------- */
 let picture = null, frames = [];              // frames: one bitmap per swing page
 const clean = s => s.replace(/[❤♡💕💖]\uFE0F?/gu, '♥').replace(/[⭐🌟☆]\uFE0F?/gu, '★').replace(/[🙂😀😊😁😃]/gu, '☺').replace(/[“”„]/g, '"').replace(/[’‘]/g, "'").replace(/[–—]/g, '-').replace(/\uFE0F/g, '');
+// One dot in metres, width and height. It depends only on the phone, never on the movement: the text fills the screen height.
+const MM = (devicePixelRatio >= 3 ? 6.04 : 6.42), WIDE = 1.2;        // css px per mm on iPhones
+const dotSize = b => { const h = innerHeight / (1000 * MM) * .95 / b.rows; return [b.ar ? h : h * WIDE, h]; };
 // The whole text, always at once. No pages, no timer: only the movement uncovers it.
 function build() {
-  const eye = S.mode === 'eye', t = S.src === 'image' ? '♥' : clean(S.text);
-  frames = S.src === 'image' && picture ? [dots(0)] : Stripe.pages(t, 0, eye);
+  const t = S.src === 'image' ? '♥' : clean(S.text);
+  frames = S.src === 'image' && picture ? [dots(0)] : [Stripe.line(t || ' ')];
   if (!frames.length) frames = [Stripe.bitmap(8, Stripe.ROWS)];
   caption();
 }
@@ -362,7 +358,7 @@ function dots(n) {
 let arcSeen = 0; const secs = b => Math.max(.8, 2 * b.cols / hz);
 function caption() {
   const b = frames[0];
-  $('cap').textContent = S.mode === 'eye' ? b.cols + ' dots wide' : (arcSeen ? Math.round(arcSeen) + '° sweep' : 'Measures your sweep');
+  $('cap').textContent = S.mode === 'eye' ? 'Swing ' + Math.ceil(b.cols * dotSize(b)[0] * 20 + .6) * 5 + ' cm' : (arcSeen ? Math.round(arcSeen) + '° sweep' : 'Measures your sweep');
   $('dump').hidden = !dump; $('note').hidden = !note; $('note').textContent = note;
 }
 
@@ -377,7 +373,7 @@ for (const k of ['pointerup', 'pointercancel', 'pointerleave']) stage.addEventLi
 function drawStage(dt, x = sx) {                  // everything in whole panel pixels
   if (!W || !frames.length) return;
   const b = frames[page], n = b.cols, m = b.rows, squash = b.ar ? b.ar * m / n : 1;  // dot width to height in the air
-  const room = Math.floor((W - 14) / n), ch = [6, 3, 2, 1].find(c => c * m <= H - 3 && room >= c * squash * .7) || 3, cw = Math.max(ch, Math.min(room, Math.round(ch * squash)));   // 3 cells = one beam line
+  const ch = b.ar ? [6, 3, 2, 1].find(c => c * m <= H - 3) : 6, cw = b.ar ? Math.max(1, Math.round(ch * squash)) : 7;   // panel cells. Text always sits on the same matrix, long lines slide under the stripe
   const gc = Math.max(n + 2, Math.ceil(W / cw) + 2), oc = Math.floor((gc - n) / 2), or = Math.max(0, Math.ceil((H / ch - m) / 2)), gr = m + 2 * or;
   const key = [gc, gr, n, m].join(); if (key !== gridKey) { gridKey = key; mem = new Float32Array(gc * gr); prevC = -1; }
   const lit = (c, r) => c >= oc && c < oc + n && r >= or && r < or + m && b.d[(r - or) * n + c - oc], run1 = still.matches && hand === null;
@@ -393,7 +389,7 @@ function drawStage(dt, x = sx) {                  // everything in whole panel p
     for (let q = Math.max(0, a); q <= Math.min(gc - 1, z); q++) for (let r = 0; r < gr; r++) mem[r * gc + q] = lit(q, r) ? 1.6 : 0;
   }
   if (x === sx) x.clearRect(0, 0, W, H);
-  const dw = cw < 4 ? cw : cw - Math.max(2, Math.round(cw * .28)), dh = ch > 3 ? ch / 2 : ch;
+  const dw = cw < 4 ? cw : cw - Math.max(2, Math.round(cw * .28)), dh = ch > 3 ? 3 : ch;
   x.fillStyle = '#2b2b2b'; for (let r = 0; r < gr; r++) for (let c = 0; c < gc; c++) if (!mem[r * gc + c]) x.fillRect(x0 + c * cw, y0 + r * ch, dw, dh);
   x.fillStyle = '#fff'; for (let r = 0; r < gr; r++) for (let c = 0; c < gc; c++) { const v = mem[r * gc + c]; if (v) { x.globalAlpha = Math.min(1, v); x.fillRect(x0 + c * cw, y0 + r * ch, dw, dh); } }
   x.globalAlpha = 1; if (pos !== null) x.fillRect(Math.round(pos), 0, 2, H);
@@ -426,7 +422,7 @@ const wait = (p, ms) => Promise.race([p, new Promise(r => setTimeout(r, ms, null
    2. iOS must let the site use motion (DeviceMotionEvent.requestPermission, only straight from a tap)
    Trap: if lock 1 is closed, Safari answers lock 2 with "denied" at once and shows no popup. A real refusal takes a person
    longer than a blink, so a fast "denied" inside a frame means lock 1, whatever claude.ai reports. */
-const framed = (() => { try { return self !== top; } catch { return true; } })(), VERSION = 11;
+const framed = (() => { try { return self !== top; } catch { return true; } })(), VERSION = 12;
 const tries = v => { try { if (v === undefined) return +sessionStorage.getItem('airstripe-tries') || 0; sessionStorage.setItem('airstripe-tries', v); } catch {} return 9; };
 let trace = '', cancelled = false;
 async function openFrame() { // lock 1. Ends in a reload, or in a message
@@ -466,7 +462,6 @@ setInterval(() => { const on = live(), g = $('gyro'); if (g.classList.contains('
 
 /* ---------- the stripe itself ---------- */
 const air = $('air'), ax = air.getContext('2d', { alpha: false }) , hint = $('hint'), say = (a, b) => { const [x, y] = hint.children; if (x.textContent !== a) x.textContent = a; if (y.textContent !== b) y.textContent = b; hint.hidden = !a; };
-const MM = (devicePixelRatio >= 3 ? 6.04 : 6.42);        // css px per mm on iPhones
 let lock = null, aw = 0, ah = 0;
 let ray = '#fff';
 /* The same pixels as the interface: sharp red, green and blue strokes on a flooded white, one tile = 3 x 6 css px. */
@@ -478,7 +473,7 @@ function phosphor(r) {
   x.putImageData(m, 0, 0); const q = ax.createPattern(c, 'repeat'); try { q.setTransform(new DOMMatrix().scale(1 / r)); } catch {} return q;
 }
 const fitAir = () => { const r = Math.min(3, Math.max(1, Math.round(devicePixelRatio || 1))); aw = innerWidth; ah = innerHeight; air.width = aw * r; air.height = ah * r; ax.setTransform(r, 0, 0, r, 0, 0); ray = phosphor(r); };
-addEventListener('resize', () => run && fitAir());
+addEventListener('resize', () => { if (run) { fitAir(); run.dot = null; } });
 function open(test) {
   const mode = test ? 'eye' : S.mode; build(); if (S.arm?.length === 3) swing.c0 = [...S.arm]; swing.reset(); swing.x = 0; swing.far = null; page = 0;
   run = { mode, test, t: 0, since: performance.now(), pageAt: 0, turn: 0, prev: null, best: 0, fr: 0, pass: 0, rec: [], seen2: 0, lo: -20, hi: 150, fine: false };
@@ -491,7 +486,8 @@ function stop() {
   if (!run) return; if (run.mode === 'eye' && run.best) { S.arm = swing.c0.map(v => +v.toFixed(3)); save(); }
   if (run.mode === 'eye' && run.best) note = `${(1 / run.best).toFixed(1)}/s ${Math.round(run.span * 100)} cm ${Math.round(run.deg || 0)}° ${Math.round(run.fr / Math.max(.1, (performance.now() - run.since) / 1000))} fps`;
   if (run.rec.length > 60) { const z = run.rec; dump = 'AIRSTRIPE v' + VERSION + ' ' + JSON.stringify({ hz, fps: Math.round(run.fr / Math.max(.1, (performance.now() - run.since) / 1000)), sync: S.sync, tuned: S.tuned, mode: run.mode, test: !!run.test, turns: run.turn, w: innerWidth, h: innerHeight, dpr: devicePixelRatio }) + ' ' + z.map((q, i) => (i ? [q[0] - z[i - 1][0], ...q.slice(1)] : [0, ...q.slice(1)]).join(' ')).join(','); }
-  run = null; $('run').hidden = true; $('app').inert = false; if (arc.sweeps && arc.arc) arcSeen = arc.arc; lock?.release?.(); lock = null; if (document.fullscreenElement) document.exitFullscreen?.().catch(() => {}); page = 0; build();
+  run = null; $('run').hidden = true; setTimeout(() => { if (!run) $('app').inert = false; }, 450);   // the closing tap must not press what lies underneath
+  if (arc.sweeps && arc.arc) arcSeen = arc.arc; lock?.release?.(); lock = null; if (document.fullscreenElement) document.exitFullscreen?.().catch(() => {}); page = 0; build();
 }
 let tap = 0;
 $('run').addEventListener('pointerdown', e => { e.preventDefault(); if (!run) return; const now = performance.now();
@@ -504,10 +500,8 @@ addEventListener('keydown', e => { if (e.key === 'Escape') stop(); });
 const delayAt = k => run.lo + (run.hi - run.lo) * Math.max(0, Math.min(1, k));      // tune: screen delay in ms at a relative height
 document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); });
 
-function column(b, c, x, w, alpha, tall) { // tall: upright text by eye, dots grow together into solid strokes
-  const h = (tall || ah) / b.rows, y0 = tall ? -tall / 2 : 0, C = S.mirror === 'on' ? b.cols - 1 - c : c, lit = r => r < b.rows && b.d[r * b.cols + C]; ax.globalAlpha = alpha;
-  for (let r = 0; r < b.rows; r++) if (lit(r)) { if (!tall) { ax.fillRect(x - w / 2, r * h + h * .12, w, h * .76); continue; } const a = r; while (lit(r + 1)) r++; ax.fillRect(x - w / 2, y0 + a * h, w, (r + 1 - a) * h); }
-  ax.globalAlpha = 1; }
+function column(b, c, x, w, alpha) { // camera mode: one upright column of dots
+  const h = ah / b.rows, C = S.mirror === 'on' ? b.cols - 1 - c : c; ax.globalAlpha = alpha; for (let r = 0; r < b.rows; r++) if (b.d[r * b.cols + C]) ax.fillRect(x - w / 2, r * h + h * .12, w, h * .76); ax.globalAlpha = 1; }
 /* Tune: how long does this phone need from moving to showing? Every height of the screen tries another delay. A wrong delay
    puts the line left of its place on one swing and right of it on the way back, so the eye sees two leaning lines that cross.
    They cross at the height whose delay is true. The person taps there. */
@@ -517,14 +511,18 @@ function tune(now, p, T) {
     if (!run.pick) return run.fine ? say('Again', 'Same thing, finer. Wave and look where the lines cross now.') : say('Tune', 'One time only. Hold the screen towards you and wave short and fast.\n\nYou will see two leaning lines that cross like an X. Remember how high they cross.');
     ax.globalAlpha = .45; for (let q = 0; q < 24; q++) ax.fillRect(0, (q + .3) * ah / 24, aw * (q % 4 ? .025 : .05), ah / 24 * .4); ax.globalAlpha = 1;
     return say('Tap', 'the height where the two lines crossed.\n\nNot sure? Just wave again.'); }
-  say('', ''); const px = 1000 * MM, F = Stripe.arcFit(p, ah / px), h = ah / 24;
-  ax.save(); ax.translate(aw / 2, ah / 2); ax.rotate(-F.th); ax.translate(0, -ah / 2);
+  say('', ''); const px = 1000 * MM, h = ah / 24;
+  ax.save(); ax.translate(aw / 2, 0);
   for (let q = 0; q < 24; q++) { const z = swing.pose(now, delayAt((q + .5) / 24) / 1000 + (T - 1 / 60) / 2, true); if (!z) continue; const x = (.5 - z.p) * z.span * px; if (Math.abs(x) < aw * .7) ax.fillRect(x - 13, q * h, 26, h * (q % 4 === 3 ? .55 : .95)); }
   ax.restore();
 }
 function drawAir(ms) {
   const now = performance.now() / 1000, T = 1 / hz, lead = S.sync / 1000 + (T - 1 / 60) / 2;
-  ax.fillStyle = '#000'; ax.fillRect(0, 0, aw, ah); ax.fillStyle = ray;
+  ax.fillStyle = '#000'; ax.fillRect(0, 0, aw, ah); ax.fillStyle = '#fff'; paint(ms, now, T, lead);
+  // The pixel grid belongs to the screen. It never tilts, moves or scales with the letters, exactly as in the interface.
+  ax.globalCompositeOperation = 'multiply'; ax.fillStyle = ray; ax.fillRect(0, 0, aw, ah); ax.globalCompositeOperation = 'source-over';
+}
+function paint(ms, now, T, lead) {
   if (aw > ah) return say('Lock portrait', 'Control Center, rotation lock, then turn the phone upright');
   if (run.mode === 'camera') {
     const b = frames[0], p = arc.pose(now, lead), slow = 'Take about ' + secs(b).toFixed(1) + ' s. Double tap to stop';
@@ -542,11 +540,14 @@ function drawAir(ms) {
   if (!p) return say('Reveal', (run.hello ? run.hello + '\n\n' : '') + 'Waiting for the motion sensor\n\nDouble tap to stop');
   if (p.turns > 2) { run.turn = p.turns; run.best = p.S; run.span = p.span; }
   say('', '');
-  const b = frames[0], B = Stripe.beam(p, b.cols), px = 1000 * MM, F = Stripe.arcFit(p, ah / px); run.deg = F.deg;
-  // a stroke grows by the way the hand travels in one frame, so it is drawn thinner by as much: holes in letters stay open
-  const w = B.pitch * Math.max(.38, Math.min(.92, 1.2 - Math.abs(p.v) * T / B.pitch)) * px;
-  ax.save(); ax.translate(aw / 2, ah / 2); ax.rotate(-F.th); ax.translate(0, -F.y * px);   // the text stays upright in the air while the phone leans and drops
-  for (const [c, off] of B.list) if (Math.abs(off * px) < aw) column(b, c, off * px, w, B.alpha, F.tall * px); ax.restore();
+  const b = frames[0], px = 1000 * MM, [dw, dh] = run.dot ||= dotSize(b), B = Stripe.beam(p, b.cols, dw); run.deg = Math.abs(p.lean) * 2 * 180 / Math.PI;
+  const arm = Math.abs(B.bend) > .1 ? px / B.bend : 0, w = dw * px, h = dh * px, top = -h * b.rows / 2;
+  ax.globalAlpha = B.alpha;
+  for (const [c, off, tilt] of B.list) { if (Math.abs(off * px) > aw * .8) continue; const C = S.mirror === 'on' ? b.cols - 1 - c : c;
+    ax.save(); ax.translate(aw / 2, ah / 2 + arm); if (arm) ax.rotate(tilt); else ax.translate(off * px, 0); ax.translate(0, -arm);
+    for (let r = 0; r < b.rows; r++) if (b.d[r * b.cols + C]) ax.fillRect(-w * .45, top + (r + .05) * h, w * .9, h * .9);
+    ax.restore(); }
+  ax.globalAlpha = 1;
 }
 
 /* ---------- controls ---------- */
