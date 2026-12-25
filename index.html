@@ -15,8 +15,8 @@
 <style>
 /* Idea: the phone is one column of light, so the whole interface sits on that column's dot grid.
    White only, on black. Solid pixels = active or lit. Pixels cut by scanlines = waiting. */
-@font-face{font-family:Solid;src:url(data:font/woff2;base64,d09GMgABAAAAAAfAAAoAAAAANjAAAAdyAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAABmAAhBQK2UzFfAE2AiQDgwALgUIABCAFbAeGFhvrKiNST6aTqFUCd1j9Bp8RgojjPGBgbTO5rQuOlq10IqEOB0FEdVVk9cySPgB63stUUQzvD+IcQh2gDv5d2x9jGh7rbXDBMMGZDO2yUNaZmWpBCpyYt54l63iiljP/DM4bQltqcNwOoATrcCptOE9SYErs/qcqzenSmalngDomm4CkBaQMNpbuP+fL2Yt1TIByuvv+liN1DlQCu3kAKyNroYVIASuAG8Ki7u9tNTAze5ydRxGRYhrZlMYSkWf52/t1wVDBMhczJoZ9x4IlFAUBhY8FgiK6Gy91Fnyd4yRqZ7UXCOLfoQADcMNAADdMCqB5RZjxIZREsimieW0Y3lo2soPDHOU057nKDe7xmKe85j1f+c4/cRRfyVGgSiPNtNNJH6ODXIO8g+cGzw9eEmGOyInoFNFdayCIcJLIqbg2tMOHQ086xTmucJ3bPHra8Ip3fPna/BY78ZFsyVepoabaSke9jXp6OvRb0If0eb1Ot9ML9WzQEwD0KLChwwZ0K91S1v0PvV8/3f3N9zfcX387+7b51s1btxCa1xbon7L9TTgwNgxuJEyNBvsLHc9UpjOT2cxlPgtZzFKWo78FQhSpZJBJGikkkUwWCUQSVwSJxBBLTtnkFl06FbWkeq2qWWvql0eT2tCs5iHjr1S9QTWoAbWgNtSBhtAAGkFjaAotgLAtrHAQjFFh/xWcVvDcbsdhO2yxtMAytMEerQ874YidW3UIg33FSVsbPWWJFWTCCmu1qy3WCAqLUGEKBaNq6Zuyxy5VyRplraGHrbHB/GatQBUHNWWDYyAKV1y8VUdjbbR1pnXIKfv+2nQyDc/aRuxpKxJK2NzPVcGAGE34jcrcIEssR5sgpJmrDzeGRi5SCMqZj9T8jM58Pte0jbAz5ef6wJAxZVfOScSQ4SK1c9FbykPi9sk4elpqfD19kmdVLpeeZHJHrrWVmsw/T+XMgywbESrXhTOMG30d8C1UU+VtozCYpq54K2Dbx119jafnhDdhqNuaLDUtL0hNW6hMOXbB+hZ9x7RQTNKrHK5shbZkZokJny43jQJB5FMdGZvLIk/XQ86qfUly+0tMK45TsXKkG9sYunrgYeua4ZExoRa58LgANRJ/oK5U1Gs62zS44VvHwyqc2M4xco2xNPW9VGogosDlZ7YHMfmk0+Qxho+a9jN2wz1AEWWPU7fp1bLfkeFy73M2dlwh2jXHO3dok9JjT8GxznJz6A96DoDr+w+3XH3oItXDyHISjLh1NeTAK9w3hbNF71L8rAvz7Ke9FKNGTay7Otfw/K7PS1AJBHAO+tYjqbvbR5+rPNV9uaT9y+XoFtDIrgfRudmdnZDoWMGdlgOKtxJKvKo0n5wZvK1g2LiHSQKrFZTJdBWgoIAmnxPjYTGxFhLxUXYTzApWhQZ+RJ83m6tPB+I85RDTsZYLlmuZI73mWTtdRqZLa12Q2pCvhSC/OFA+wmSOLo84y7VmyXUyXwJQcBLLUuHlxEtETgkTjTLw5n6+Yq369mbjIyp7WQhGjDyPZbSeU/mCl083eGoKyKiMsk4lEpSRQlMxYbi2IXH5JDSGzrMggsIdUy4evqKY0m0lY+hOqWF9PT/FH7cBS66/r8Ho1r9upvW1M5r1ujRFEheGxaI7OrVtZXkh5JMfhAG3AMLiMk184AlfqJhyqpLkBiav/Q0Q0hcCVPaMSDfObSzlqfPF8oeBZu341znbGYyI+tYx+iNgPYEPgfmamamD7CM9/irYNiXighZtz8j8iHUulTXTwKc0rNYo85vP68b23WfpdEgUgyVJJHMIU150knx09WLqaR2FyaQvRhnJvJ7KuSbQcU7d/4/la571z3WnQC9KZ1BaH3vTCx5djiA5d6omV3cAJ+q+s7z9o/Q1SoGQG0BW/vd8HNVHB0gL9zgPY+MczVxUFH72ipwVP0gmI+feUy5k/V40VlIx+Ns8g+Tvu+c5aVVq3HsSEdddKF1tn3e+mC4t37WtcJC74mv8/VytrIZEzCcZsGbcsTab962w8RIAeNHwb20PydfQrIECRr9o9SJU0wAd5SuADD1tg0MyN0przFf/yj1lEqeGOKnK9pjEwUnxWAnbxA/JV+NO78fmJBcG6+MgQNuqIgAohp1MZAQ5LtiCu7LCElsMxGSd4IGLe2YKB6LuZxrt+w/P4v8r+EQ16Kc/3ehLJze86DnRkfqesAuDbtmO/gS4grb/A4YoMcQkZrEQS7ESazZsxU7sOYijOImzuIiruIm7eIineIm3+Iiv+Im/BEigBAkWIlSYcBEiRYkWI1aceAkSJaEYTpAUzbCcXHnyFShUpJgXRGKJVCZXKFVqjVanNxhNZovVZnc4tdRKa21mUBKULGQUVDR0DEwsbHw4uHjB12JAQkZBRUPHwMQKukWAhIyCioaOgRlUCx9OhIIftn2hYNES9kYuJhYGcuAtikBa2CJcuxZOcJWFL6a4m0Ksky5RBbJFXBll6EEH0TIEWiKMPW9QQ9TPsEMkyoobbdbQioUKXiLLQFscVknafsazo2HXU5QwjB3F9TwAAA==) format("woff2")}
-@font-face{font-family:Scan;src:url(data:font/woff2;base64,d09GMgABAAAAAAfMAAoAAAAANjAAAAeAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAABmAAhBQK2UzFfAE2AiQDgwALgUIABCAFaQeGFhvoKjOS7c2XEFSrBW6KMMyL/oFTp5Ai1vBzMrpaPqBcq/VzHK8z05Fqo8tu6hcvkiCg33ybhRDbUDGDmrytiFFRkkJNNKnKiX2JGJyJc6I0QIA2fQhgnXcvzQ6VLS2vJWjgtoj3XqgI0LFhrOO8iIBWTUv6o3H+kAByiCwC8jYl/9Kp67x3JcfMQgbIo9m5PZ0lp8xswpz5A2ZGckTEgBnADKGR/1+qBpJ0TPS+FCpjhyd+bKpSRwNtUmOXbA6n9t57nxV0raElDBIwS2+DFPRZQ73vCTRodte/irvh8w5CyD9JewBoAIAG6EAVdARQhYQGMFUfDGrRmLaU6cNULhtc4Rbu5jGe4Ble4DXe5H0+4TO+4Qcifuc/UV7UFqpeDWlCUyrMXrpl3WtQs+Gj4avhv1nc7IrORhfEMdCAptpR+nIpaNGj93ua53mVN3iHj8+mf833/Pq1+VvkRC1RVs/BOU0ur9+SNp89GPF3ED8avxBfFRfiE/ERiHcCxJsBOu/8RmbE052v/Khm4tN9cNsHN39w0ztlM95+6+23EUyVB1YgbgUYXIXpa2yCLVsAfqE72McBDnGEEsc4wSnOcA76LRC00FEXXXXSQTvtddNGc7ZmtKUVFkqZ7lrqbJDpDDPDCDMZp4dJXKaYKoKgPiRBQ2k4jaRRNJocGk8TaCJNpmnEYB7GeQT0zTAPFc5z3pdjTw5JKkmpwSyTM3sqUJ4c1ywnJHN6BUzZMbFLyzelydCFJRkCjeQ4GgkEAp0UKfgtppzucIbmMpg9GVlGYv40CQTltmSVz0uE9Uo5zfLAZamraHA0E/N/bVZIMA/jasorMZNQEYBUNOSgqVYnB1yGMLFGCHlKBect7CwNlZJ6CjFbk1spaGEhbzXQScKCI5B0+aSO1zm9Oh2nYzWTJ8MdrxRpo9SRBoNeWqZK4NQmnHShBkobVbfWdfoohK7dEt1BOkb3iB0BYPGEHKfJNAKkusQ3nfPcUMgQgjP5Pb86zgPnG3C663wtYtnSMNXN1zgS2aRKjAbIEe6eqNO0oiOabRLCZJMW+lXpQwgyyuEpQOmQMq43SjohoLlvWSabDrtzscc1OUA2/LyhS4EGgKgbXXlyEJ2wkhgRq7+LriEJ5Bil0AtZgyV859awXl7PpP4EFCdhVCxRWb5hKYarWxpt3AYSAMPSM+60bTDayuijo/QYdCI2SCrJ4Jbokycp9APGC4k9oa6dITEnQaIsUcRSdQhaxYkzurMUoI6xxVYGQ4U2c6JkjKme8gjOwwRNNelXyOzkZEvLX5b3FilbFT3lK1v56tdUFmU1cn0Wq5KK56qxnRslwfE89iq+Km1jTSUqxehGadH0asXomhK+2auFKixjQtHng72Z12SroDE3EXjKVhQX5eqljWRTGBXJ77IuCVWQhRg01fJhC9HnmCY1QkKkDRYI1SxM6YoYghyHPr0ypdtlpGiAaUfdeNr2ir5P9KEoTkzykrRwPFs6Kxve0oaZlfJuh3wKTER3DRZLWRZNnwI4WtTbrKS3LYvuPMniAKhzgdmUFXUMWxujYnS58G7P1SMvWaiiZSqZL7iiqyjmxBpIaiswd9hK7EmUqxyf6iTJ+rJnOWDA+a3yRmSlnVKpq3pTt64U/984CvwG0RZc03bdenftFbnXLfRV34MivjY93hHgfovGPnj1oUh+klLWKLcMaWQ1/U+1ySoZ/qr000wdQvw2zwcyDwdAlDWGrEesnm2zfrp8MPi0UX7eQMbUMTOVRRkIBxXXrbICdgNWDxRL8AkJRXoByJxQqS1pDdyvLH5sm+WayUEHa3XHYkjqVpezPORKR5EYSlw8NywaXlmFdPlphek3Ux6dTKrIe7nAvjKbzULHi+ZNpW+Ql88tuZ27sKEUp9bU44QxlmJ9aiDAa+pplR4van5pRdX2zbJs+3PmtSf77zo1lfJsm3US/vVPbhHiZRB1CKcoGnOSfFVMSJDXRtmgMEWxP0MM1afa+lpaI9pkhOsliob7GlgdNWptDEVZxmdSdD7gMVgzjlYYA0YWsBPZ7u+nc0WYhgAf1fj+vpfc8j1+S+v6VwBfOrNeOL2qiPRXt+toRZI/XT0ObTLgiwgBU8/nbkGUNngDfA5O7PrOJlsgJDHcIGwUiJBpOpCuERGwG/2xCW0B9s3ACNzkKgEQwCwQcSQ4IAW48QNSCiFGOenT4Y4W0HAY//fGwuz/PKX2D4P3ZbxVVphvmdnc/J6CJcY9E3OttkjBChrn/ws3AKGBoZGxiamZeUWllXWNLdt27Nqz78ChI8dOnDpz7sKlK9ebQCg4RKBhOFEkpaQZWU5eECVZUTXdMC3bcT19gzCKkzTLi7Kqm7brh3Gal3Xbj/O6fV6/+AeUkswsrGzsHJxc3Px4ePmi321gYmZhZWPn4OSKulvAxMzCysbOwRlVNx9PUpA/t3uiaNkanJNwnFwczJF3KyLpZks03CZ5oqsvaje7G2FMlR6mCmYHSVxwzQONonuIdJgw7nKiWkN9TruFpGi0Se/WrBBW8mGyjLTb4fS8q0c5PjeUdhrFMIa5E7riAQ==) format("woff2")}
+@font-face{font-family:Solid;src:url(data:font/woff2;base64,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) format("woff2")}
+@font-face{font-family:Scan;src:url(data:font/woff2;base64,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) format("woff2")}
 :root{color-scheme:dark;--bg:#000;--ink:#fff;--dim:#a3a3a3;--line:#333;--hot:#fff;--g:max(16px,env(safe-area-inset-left,0px))}
 *{box-sizing:border-box;min-width:0;margin:0}
 html,body{height:100%;background:var(--bg)}
@@ -44,7 +44,7 @@ h1{font:inherit;font-size:20px}
 #chips span{font-family:Scan}#chips .on{font-family:Solid}#chips i{width:6px;flex:none}
 #cap{white-space:nowrap}
 </style>
-<header><h1>Airstripe</h1><button id="gyro" type="button">Gyro off</button><span id="hz" aria-live="off"></span></header>
+<header><h1>Airstripe 13</h1><button id="gyro" type="button">Gyro off</button><span id="hz" aria-live="off"></span></header>
 <canvas id="stage" role="img" aria-label="Preview of the message in the air"></canvas>
 <div id="read"><div id="chips" aria-hidden="true"></div><div id="cap"></div></div>
 <p id="note" hidden></p>
@@ -131,75 +131,30 @@ label:has(:focus-visible){outline:2px solid var(--ink);outline-offset:2px}
 const Stripe = (() => {
   const ROWS = 12;                       // twelve dots high, like the 2004 shell
   const MARGIN = 0.07;                   // share of each swing kept dark at both turning points
-  const G = {"w": {"A": "01110/10001/10001/11111/10001/10001/10001", "B": "11110/10001/10001/11110/10001/10001/11110", "C": "01111/10000/10000/10000/10000/10000/01111", "D": "11110/10001/10001/10001/10001/10001/11110", "E": "11111/10000/10000/11110/10000/10000/11111", "F": "11111/10000/10000/11110/10000/10000/10000", "G": "01111/10000/10000/10011/10001/10001/01111", "H": "10001/10001/10001/11111/10001/10001/10001", "I": "111/010/010/010/010/010/111", "J": "00001/00001/00001/00001/10001/10001/01110", "K": "10001/10010/10100/11000/10100/10010/10001", "L": "10000/10000/10000/10000/10000/10000/11111", "M": "10001/11011/10101/10101/10001/10001/10001", "N": "10001/11001/11001/10101/10011/10011/10001", "O": "01110/10001/10001/10001/10001/10001/01110", "P": "11110/10001/10001/11110/10000/10000/10000", "Q": "01110/10001/10001/10001/10101/10010/01101", "R": "11110/10001/10001/11110/10100/10010/10001", "S": "01111/10000/10000/01110/00001/00001/11110", "T": "11111/00100/00100/00100/00100/00100/00100", "U": "10001/10001/10001/10001/10001/10001/01110", "V": "10001/10001/10001/10001/01010/01010/00100", "W": "10001/10001/10001/10101/10101/11011/10001", "X": "10001/10001/01010/00100/01010/10001/10001", "Y": "10001/10001/01010/00100/00100/00100/00100", "Z": "11111/00001/00010/00100/01000/10000/11111", "0": "01110/10001/10011/10101/11001/10001/01110", "1": "010/110/010/010/010/010/111", "2": "01110/10001/00001/00110/01000/10000/11111", "3": "11110/00001/00001/01110/00001/00001/11110", "4": "10001/10001/10001/11111/00001/00001/00001", "5": "11111/10000/11110/00001/00001/10001/01110", "6": "01110/10000/10000/11110/10001/10001/01110", "7": "11111/00001/00010/00010/00100/00100/00100", "8": "01110/10001/10001/01110/10001/10001/01110", "9": "01110/10001/10001/01111/00001/00001/01110", ".": "00/00/00/00/00/00/10", ",": "00/00/00/00/00/01/10", "!": "1/1/1/1/1/0/1", "?": "01110/10001/00001/00110/00100/00000/00100", ":": "0/0/1/0/1/0/0", ";": "00/00/01/00/01/01/10", "-": "000/000/000/111/000/000/000", "_": "00000/00000/00000/00000/00000/00000/11111", "+": "000/000/010/111/010/000/000", "/": "00001/00001/00010/00100/01000/10000/10000", "(": "01/10/10/10/10/10/01", ")": "10/01/01/01/01/01/10", "'": "1/1/0/0/0/0/0", "\"": "101/101/000/000/000/000/000", "&": "01100/10010/10100/01000/10101/10010/01101", "@": "01110/10001/10111/10101/10111/10000/01110", "#": "01010/01010/11111/01010/11111/01010/01010", "%": "11001/11001/00010/00100/01000/10011/10011", "*": "00000/10101/01110/11111/01110/10101/00000", "=": "000/000/111/000/111/000/000", "<": "0001/0010/0100/1000/0100/0010/0001", ">": "1000/0100/0010/0001/0010/0100/1000", "×": "00000/10001/01010/00100/01010/10001/00000", "♥": "01010/11111/11111/11111/01110/01110/00100", "★": "00100/00100/11111/01110/01110/11011/10001", "☺": "01010/01010/00000/00000/10001/10001/01110", "↗": "01111/00011/00101/01001/10001/10000/10000", "→": "00000/00100/00010/11111/00010/00100/00000", "←": "00000/00100/01000/11111/01000/00100/00000", "♪": "00110/00101/00100/00100/11100/11100/11000", "°": "010/101/010/000/000/000/000", "·": "0/0/0/1/0/0/0"}, "n": {"A": "0110/1001/1111/1001/1001", "B": "1110/1001/1110/1001/1110", "C": "1111/1000/1000/1000/1111", "D": "1110/1001/1001/1001/1110", "E": "1111/1000/1110/1000/1111", "F": "1111/1000/1110/1000/1000", "G": "1111/1000/1011/1001/1111", "H": "1001/1001/1111/1001/1001", "I": "1/1/1/1/1", "J": "0001/0001/0001/1001/1111", "K": "1001/1010/1100/1010/1001", "L": "1000/1000/1000/1000/1111", "M": "1000001/1100011/1010101/1001001/1000001", "N": "10001/11001/10101/10011/10001", "O": "0110/1001/1001/1001/0110", "P": "1111/1001/1111/1000/1000", "Q": "0110/1001/1001/1011/0111", "R": "1110/1001/1110/1010/1001", "S": "1111/1000/1111/0001/1111", "T": "11111/00100/00100/00100/00100", "U": "1001/1001/1001/1001/1111", "V": "10001/10001/01010/01010/00100", "W": "1000001/1001001/1010101/1100011/1000001", "X": "1001/1001/0110/1001/1001", "Y": "10001/01010/00100/00100/00100", "Z": "1111/0001/0110/1000/1111", "0": "1111/1001/1001/1001/1111", "1": "01/11/01/01/01", "2": "1111/0001/1111/1000/1111", "3": "1111/0001/0111/0001/1111", "4": "1001/1001/1111/0001/0001", "5": "1111/1000/1111/0001/1111", "6": "1111/1000/1111/1001/1111", "7": "1111/0001/0010/0100/0100", "8": "1111/1001/1111/1001/1111", "9": "1111/1001/1111/0001/1111", "-": "000/000/111/000/000", "+": "000/010/111/010/000", "?": "1111/0001/0111/0000/0100", "/": "0001/0001/0010/0100/1000", ".": "0/0/0/0/1", "!": "1/1/1/0/1", ":": "0/1/0/1/0", "'": "1/0/0/0/0"}};
-  // Vertical resolution is free, columns are expensive: 5 or 7 row glyphs are stretched to 12.
-  const MAP = { 5: [0,0,1,1,1,2,2,3,3,3,4,4], 7: [0,0,1,1,2,3,3,4,5,5,6,6] };
-  const MAPA = { 5: [0,1,1,2,2,3,3,4,4], 7: [0,1,1,2,3,4,5,5,6] };
+  const G = {"w": {"A": "01110/10001/10001/11111/10001/10001/10001", "B": "11110/10001/10001/11110/10001/10001/11110", "C": "01111/10000/10000/10000/10000/10000/01111", "D": "11110/10001/10001/10001/10001/10001/11110", "E": "11111/10000/10000/11110/10000/10000/11111", "F": "11111/10000/10000/11110/10000/10000/10000", "G": "01111/10000/10000/10011/10001/10001/01111", "H": "10001/10001/10001/11111/10001/10001/10001", "I": "111/010/010/010/010/010/111", "J": "00001/00001/00001/00001/10001/10001/01110", "K": "10001/10010/10100/11000/10100/10010/10001", "L": "10000/10000/10000/10000/10000/10000/11111", "M": "10001/11011/10101/10101/10001/10001/10001", "N": "10001/11001/11001/10101/10011/10011/10001", "O": "01110/10001/10001/10001/10001/10001/01110", "P": "11110/10001/10001/11110/10000/10000/10000", "Q": "01110/10001/10001/10001/10101/10010/01101", "R": "11110/10001/10001/11110/10100/10010/10001", "S": "01111/10000/10000/01110/00001/00001/11110", "T": "11111/00100/00100/00100/00100/00100/00100", "U": "10001/10001/10001/10001/10001/10001/01110", "V": "10001/10001/10001/10001/01010/01010/00100", "W": "10001/10001/10001/10101/10101/11011/10001", "X": "10001/10001/01010/00100/01010/10001/10001", "Y": "10001/10001/01010/00100/00100/00100/00100", "Z": "11111/00001/00010/00100/01000/10000/11111", "0": "01110/10001/10011/10101/11001/10001/01110", "1": "010/110/010/010/010/010/111", "2": "01110/10001/00001/00110/01000/10000/11111", "3": "11110/00001/00001/01110/00001/00001/11110", "4": "10001/10001/10001/11111/00001/00001/00001", "5": "11111/10000/11110/00001/00001/10001/01110", "6": "01110/10000/10000/11110/10001/10001/01110", "7": "11111/00001/00010/00010/00100/00100/00100", "8": "01110/10001/10001/01110/10001/10001/01110", "9": "01110/10001/10001/01111/00001/00001/01110", ".": "00/00/00/00/00/00/10", ",": "00/00/00/00/00/01/10", "!": "1/1/1/1/1/0/1", "?": "01110/10001/00001/00110/00100/00000/00100", ":": "0/0/1/0/1/0/0", ";": "00/00/01/00/01/01/10", "-": "000/000/000/111/000/000/000", "_": "00000/00000/00000/00000/00000/00000/11111", "+": "000/000/010/111/010/000/000", "/": "00001/00001/00010/00100/01000/10000/10000", "(": "01/10/10/10/10/10/01", ")": "10/01/01/01/01/01/10", "'": "1/1/0/0/0/0/0", "\"": "101/101/000/000/000/000/000", "&": "01100/10010/10100/01000/10101/10010/01101", "@": "01110/10001/10111/10101/10111/10000/01110", "#": "01010/01010/11111/01010/11111/01010/01010", "%": "11001/11001/00010/00100/01000/10011/10011", "*": "00000/10101/01110/11111/01110/10101/00000", "=": "000/000/111/000/111/000/000", "<": "0001/0010/0100/1000/0100/0010/0001", ">": "1000/0100/0010/0001/0010/0100/1000", "×": "00000/10001/01010/00100/01010/10001/00000", "♥": "01010/11111/11111/11111/01110/01110/00100", "★": "00100/00100/11111/01110/01110/11011/10001", "☺": "01010/01010/00000/00000/10001/10001/01110", "↗": "01111/00011/00101/01001/10001/10000/10000", "→": "00000/00100/00010/11111/00010/00100/00000", "←": "00000/00100/01000/11111/01000/00100/00000", "♪": "00110/00101/00100/00100/11100/11100/11000", "°": "010/101/010/000/000/000/000", "·": "0/0/0/1/0/0/0"}, "s": {"A": "0011100/0100010/1000001/1111111/1000001/1000001/1000001", "B": "1111110/1000001/1000001/1111110/1000001/1000001/1111110", "C": "0111111/1000000/1000000/1000000/1000000/1000000/0111111", "D": "1111110/1000001/1000001/1000001/1000001/1000001/1111110", "E": "1111111/1000000/1000000/1111110/1000000/1000000/1111111", "F": "1111111/1000000/1000000/1111110/1000000/1000000/1000000", "G": "0111111/1000000/1000000/1001111/1000001/1000001/0111111", "H": "1000001/1000001/1000001/1111111/1000001/1000001/1000001", "I": "111/010/010/010/010/010/111", "J": "0000001/0000001/0000001/0000001/1000001/1000001/0111110", "K": "1000001/1000110/1011000/1100000/1011000/1000110/1000001", "L": "1000000/1000000/1000000/1000000/1000000/1000000/1111111", "M": "1000001/1100011/1010101/1001001/1000001/1000001/1000001", "N": "1000001/1100001/1010001/1001001/1000101/1000011/1000001", "O": "0111110/1000001/1000001/1000001/1000001/1000001/0111110", "P": "1111110/1000001/1000001/1111110/1000000/1000000/1000000", "Q": "0111110/1000001/1000001/1000001/1000101/1000010/0111101", "R": "1111110/1000001/1000001/1111110/1001000/1000110/1000001", "S": "0111111/1000000/1000000/0111110/0000001/0000001/1111110", "T": "1111111/0001000/0001000/0001000/0001000/0001000/0001000", "U": "1000001/1000001/1000001/1000001/1000001/1000001/0111110", "V": "1000001/1000001/1000001/0100010/0100010/0010100/0001000", "W": "1000001/1000001/1000001/1001001/1010101/1100011/1000001", "X": "1000001/0100010/0010100/0001000/0010100/0100010/1000001", "Y": "1000001/0100010/0010100/0001000/0001000/0001000/0001000", "Z": "1111111/0000010/0000100/0001000/0010000/0100000/1111111", "0": "0111110/1000011/1000101/1001001/1010001/1100001/0111110", "1": "010/110/010/010/010/010/111", "2": "0111110/1000001/0000001/0011110/0100000/1000000/1111111", "3": "1111110/0000001/0000001/0111110/0000001/0000001/1111110", "4": "1000010/1000010/1000010/1111111/0000010/0000010/0000010", "5": "1111111/1000000/1111110/0000001/0000001/1000001/0111110", "6": "0111110/1000000/1000000/1111110/1000001/1000001/0111110", "7": "1111111/0000001/0000010/0000100/0001000/0001000/0001000", "8": "0111110/1000001/1000001/0111110/1000001/1000001/0111110", "9": "0111110/1000001/1000001/0111111/0000001/0000001/0111110", "♥": "0110110/1111111/1111111/1111111/0111110/0011100/0001000", "★": "0001000/0001000/1111111/0111110/0011100/0110110/0100010", "☺": "0110110/0110110/0000000/1000001/1000001/0100010/0011100", "↗": "0111111/0000011/0000101/0001001/0010001/0100000/1000000", "♪": "0001110/0001011/0001001/0001000/0111000/1111000/0110000", "?": "0111110/1000001/0000001/0001110/0001000/0000000/0001000"}};
   const ACC = { '\u030c':['101','010'], '\u0301':['001','010'], '\u0308':['101','000'], '\u0302':['010','101'], '\u030a':['010','101','010'] };
 
   // 7 row interface glyph as horizontal runs [row, column, length]; accents sit in rows -3 to -1
-  const memo = {};
-  function dots7(ch) {
-    if (ch in memo) return memo[ch];
-    const n = ch.normalize('NFD'), src = G.w[n[0]]; if (!src) return memo[ch] = /\s/.test(ch) ? null : dots7('?');
+  // wide = true: square letters, 7 x 7, for everything that is written in the air
+  const memo = { w: {}, s: {} };
+  function dots7(ch, wide) {
+    const mem = memo[wide ? 's' : 'w']; if (ch in mem) return mem[ch];
+    const n = ch.normalize('NFD'), src = (wide && G.s[n[0]]) || G.w[n[0]]; if (!src) return mem[ch] = /\s/.test(ch) ? null : dots7('?', wide);
     const rows = src.split('/').map((r, i) => [i, r]), w = rows[0][1].length, a = ACC[n[1]], o = Math.max(0, Math.floor((w - 3) / 2));
     if (a) a.forEach((r, i) => rows.push([i - 3, '0'.repeat(o) + r]));
     const runs = []; for (const [i, r] of rows) for (const m of r.matchAll(/1+/g)) runs.push([i, m.index, m[0].length]);
-    return memo[ch] = { w, runs };
+    return mem[ch] = { w, runs };
   }
   const bitmap = (cols, rows) => ({ cols, rows, d: new Uint8Array(cols * rows) });
 
-  function glyph(ch, narrow) {
-    const n = ch.normalize('NFD');
-    const src = ((narrow && G.n[n[0]]) || G.w[n[0]] || G.w['?']).split('/');
-    const w = src[0].length, a0 = n[1] && ACC[n[1]], a = a0 && w === 4 ? a0.map(q => q[0] + q[1] + q[1] + q[2]) : a0, b = bitmap(w, ROWS);
-    const map = (a ? MAPA : MAP)[src.length], top = a ? 3 : 0;
-    map.forEach((s, r) => { for (let c = 0; c < w; c++) b.d[(r + top) * w + c] = +src[s][c]; });
-    if (a) { const o = Math.floor((w - a[0].length) / 2);
-      a.forEach((row, r) => { for (let c = 0; c < row.length; c++) if (row[c] === '1' && c + o >= 0 && c + o < w) b.d[r * w + c + o] = 1; }); }
-    return b;
-  }
-
-  // Breaks text into pages that fit n columns. Words stay whole when they can. n = 0 sets one endless line.
-  function pages(text, n0, narrow) {
-    const n = n0 || 1e9;
-    const gap = narrow ? 4 : 5, LET = 2, out = [];       // smear eats one dot, so no gap is under two
-    let cur = [], w = 0, label = '';
-    const flush = () => { if (cur.length) out.push({ items: cur, w, label }); cur = []; w = 0; label = ''; };
-    for (const word of text.toUpperCase().split(/\s+/).filter(Boolean)) {
-      const gl = [...word.normalize('NFC')].map(ch => ({ ch, b: glyph(ch, narrow) }));
-      const ww = gl.reduce((s, g) => s + g.b.cols + LET, -LET);
-      if (cur.length && w + gap + ww > n) flush();
-      let lead = cur.length ? gap : 0;
-      for (const g of gl) {
-        if (cur.length && w + lead + g.b.cols > n) { flush(); lead = 0; }
-        if (lead === gap) label += ' ';
-        cur.push({ x: w + lead, b: g.b }); w += lead + g.b.cols; label += g.ch; lead = LET;
-      }
-    }
-    flush();
-    // short text is spread over the swing instead of floating in the middle: wider letters, more frames per column
-    const wide = Math.max(...out.map(p => p.w)), cols = Math.max(wide, Math.min(n, Math.max(8, wide + 1)));
-    return out.map(p => {
-      const b = bitmap(n0 ? cols : p.w, ROWS), o = Math.floor((b.cols - p.w) / 2);
-      for (const it of p.items) for (let r = 0; r < ROWS; r++) for (let c = 0; c < it.b.cols; c++)
-        if (it.b.d[r * it.b.cols + c]) b.d[r * b.cols + c + it.x + o] = 1;
-      b.label = p.label; return b;
-    });
-  }
-
-  // Text for the eye: the same 5 x 7 letters as the interface, one dot per stroke in both directions, two dots between letters.
+  // Text for the eye: square 7 x 7 letters, one dot per stroke in both directions, three dots between letters.
   function line(text) {
     const it = []; let x = 0, acc = false;
-    for (const ch of text.trim().toUpperCase().normalize('NFC')) { const g = dots7(ch); if (!g) { x += 3; continue; } if (g.runs.some(q => q[0] < 0)) acc = true; it.push([x, g]); x += g.w + 2; }
-    const up = acc ? 3 : 0, b = bitmap(Math.max(1, x - 2), 7 + up);
+    for (const ch of text.trim().toUpperCase().normalize('NFC')) { const g = dots7(ch, true); if (!g) { x += 5; continue; } if (g.runs.some(q => q[0] < 0)) acc = true; it.push([x, g]); x += g.w + 3; }
+    const up = acc ? 3 : 0, b = bitmap(Math.max(1, x - 3), 7 + up);
     for (const [o, g] of it) for (const [r, c, n] of g.runs) for (let i = 0; i < n; i++) if (r + up >= 0) b.d[(r + up) * b.cols + o + c + i] = 1;
     return b;
   }
-
-  // How many columns one swing can carry: mid swing the hand crosses about 0.7 of a column per frame at most. More than 12 blur
-  // anyway, because two swings never land on exactly the same spot (both found by simulation).
-  const fit = (swing, hz) => Math.max(8, Math.min(12, Math.floor(.7 * (1 - 2 * MARGIN) * 2 / Math.PI * swing * hz)));
 
   function solve3(A, b) { // Gaussian elimination, A is well conditioned thanks to the ridge term
     const m = [[...A[0], b[0]], [...A[1], b[1]], [...A[2], b[2]]];
@@ -305,14 +260,14 @@ const Stripe = (() => {
 
   /* The whole text hangs still in the air along the curve of the swing. The phone is a window sliding past it: every frame shows
      exactly the part that is behind the screen right now. Dots have one fixed size in metres, whatever the hand does.
-     Returns [column, metres from the middle of the screen, its tilt]: on a curve the neighbours fan out a little. */
+     Returns [column, metres from the middle of the screen]. */
   function beam(pose, n, pitch) {
-    const x = (pose.p - .5) * pose.span, bend = Math.max(-4, Math.min(4, pose.lean / (pose.span / 2))), list = [];
-    for (let c = 0; c < n; c++) { const d = (c + .5 - n / 2) * pitch - x; list.push([c, d, d * bend]); }
-    return { list, bend, alpha: pose.beat ? Math.max(.25, Math.sqrt(Math.max(0, 1 - (2 * pose.p - 1) ** 2))) : 1 };   // a fast wave lingers at its ends, dim it there
+    const x = (pose.p - .5) * pose.span, list = [];
+    for (let c = 0; c < n; c++) list.push([c, (c + .5 - n / 2) * pitch - x]);
+    return { list, x, alpha: pose.beat ? Math.max(.25, Math.sqrt(Math.max(0, 1 - (2 * pose.p - 1) ** 2))) : 1 };   // a fast wave lingers at its ends, dim it there
   }
 
-  return { ROWS, MARGIN, line, dots7, beam, bitmap, glyph, pages, fit, Swing, Arc, columns, zone };
+  return { ROWS, MARGIN, line, dots7, beam, bitmap, Swing, Arc, columns, zone };
 })();
 
 </script>
@@ -333,9 +288,9 @@ function rate() { $('hz').textContent = hz + ' Hz'; $('h120').hidden = hz !== 60
 /* ---------- message to dots ---------- */
 let picture = null, frames = [];              // frames: one bitmap per swing page
 const clean = s => s.replace(/[❤♡💕💖]\uFE0F?/gu, '♥').replace(/[⭐🌟☆]\uFE0F?/gu, '★').replace(/[🙂😀😊😁😃]/gu, '☺').replace(/[“”„]/g, '"').replace(/[’‘]/g, "'").replace(/[–—]/g, '-').replace(/\uFE0F/g, '');
-// One dot in metres, width and height. It depends only on the phone, never on the movement: the text fills the screen height.
-const MM = (devicePixelRatio >= 3 ? 6.04 : 6.42), WIDE = 1.2;        // css px per mm on iPhones
-const dotSize = b => { const h = innerHeight / (1000 * MM) * .95 / b.rows; return [b.ar ? h : h * WIDE, h]; };
+// One dot, always a square: a letter is 7 x 7 dots and exactly as wide as the screen. Nothing the hand does can change it.
+const MM = (devicePixelRatio >= 3 ? 6.04 : 6.42);        // css px per mm on iPhones
+const dotSize = b => Math.min(innerWidth / 7, innerHeight * .92 / b.rows) / (1000 * MM);
 // The whole text, always at once. No pages, no timer: only the movement uncovers it.
 function build() {
   const t = S.src === 'image' ? '♥' : clean(S.text);
@@ -358,7 +313,7 @@ function dots(n) {
 let arcSeen = 0; const secs = b => Math.max(.8, 2 * b.cols / hz);
 function caption() {
   const b = frames[0];
-  $('cap').textContent = S.mode === 'eye' ? 'Swing ' + Math.ceil(b.cols * dotSize(b)[0] * 20 + .6) * 5 + ' cm' : (arcSeen ? Math.round(arcSeen) + '° sweep' : 'Measures your sweep');
+  $('cap').textContent = S.mode === 'eye' ? 'Swing ' + Math.ceil(b.cols * dotSize(b) * 20 + .6) * 5 + ' cm' : (arcSeen ? Math.round(arcSeen) + '° sweep' : 'Measures your sweep');
   $('dump').hidden = !dump; $('note').hidden = !note; $('note').textContent = note;
 }
 
@@ -373,7 +328,7 @@ for (const k of ['pointerup', 'pointercancel', 'pointerleave']) stage.addEventLi
 function drawStage(dt, x = sx) {                  // everything in whole panel pixels
   if (!W || !frames.length) return;
   const b = frames[page], n = b.cols, m = b.rows, squash = b.ar ? b.ar * m / n : 1;  // dot width to height in the air
-  const ch = b.ar ? [6, 3, 2, 1].find(c => c * m <= H - 3) : 6, cw = b.ar ? Math.max(1, Math.round(ch * squash)) : 7;   // panel cells. Text always sits on the same matrix, long lines slide under the stripe
+  const ch = b.ar ? [9, 6, 3, 2, 1].find(c => c * m <= H - 3) : 9, cw = b.ar ? Math.max(1, Math.round(ch * squash)) : 9;   // panel cells. Text always sits on the same matrix, long lines slide under the stripe
   const gc = Math.max(n + 2, Math.ceil(W / cw) + 2), oc = Math.floor((gc - n) / 2), or = Math.max(0, Math.ceil((H / ch - m) / 2)), gr = m + 2 * or;
   const key = [gc, gr, n, m].join(); if (key !== gridKey) { gridKey = key; mem = new Float32Array(gc * gr); prevC = -1; }
   const lit = (c, r) => c >= oc && c < oc + n && r >= or && r < or + m && b.d[(r - or) * n + c - oc], run1 = still.matches && hand === null;
@@ -389,7 +344,7 @@ function drawStage(dt, x = sx) {                  // everything in whole panel p
     for (let q = Math.max(0, a); q <= Math.min(gc - 1, z); q++) for (let r = 0; r < gr; r++) mem[r * gc + q] = lit(q, r) ? 1.6 : 0;
   }
   if (x === sx) x.clearRect(0, 0, W, H);
-  const dw = cw < 4 ? cw : cw - Math.max(2, Math.round(cw * .28)), dh = ch > 3 ? 3 : ch;
+  const dw = cw < 4 ? cw : cw - (cw === 9 ? 4 : 2), dh = ch > 3 ? ch - 3 : ch;
   x.fillStyle = '#2b2b2b'; for (let r = 0; r < gr; r++) for (let c = 0; c < gc; c++) if (!mem[r * gc + c]) x.fillRect(x0 + c * cw, y0 + r * ch, dw, dh);
   x.fillStyle = '#fff'; for (let r = 0; r < gr; r++) for (let c = 0; c < gc; c++) { const v = mem[r * gc + c]; if (v) { x.globalAlpha = Math.min(1, v); x.fillRect(x0 + c * cw, y0 + r * ch, dw, dh); } }
   x.globalAlpha = 1; if (pos !== null) x.fillRect(Math.round(pos), 0, 2, H);
@@ -422,7 +377,7 @@ const wait = (p, ms) => Promise.race([p, new Promise(r => setTimeout(r, ms, null
    2. iOS must let the site use motion (DeviceMotionEvent.requestPermission, only straight from a tap)
    Trap: if lock 1 is closed, Safari answers lock 2 with "denied" at once and shows no popup. A real refusal takes a person
    longer than a blink, so a fast "denied" inside a frame means lock 1, whatever claude.ai reports. */
-const framed = (() => { try { return self !== top; } catch { return true; } })(), VERSION = 12;
+const framed = (() => { try { return self !== top; } catch { return true; } })(), VERSION = 13;
 const tries = v => { try { if (v === undefined) return +sessionStorage.getItem('airstripe-tries') || 0; sessionStorage.setItem('airstripe-tries', v); } catch {} return 9; };
 let trace = '', cancelled = false;
 async function openFrame() { // lock 1. Ends in a reload, or in a message
@@ -540,13 +495,14 @@ function paint(ms, now, T, lead) {
   if (!p) return say('Reveal', (run.hello ? run.hello + '\n\n' : '') + 'Waiting for the motion sensor\n\nDouble tap to stop');
   if (p.turns > 2) { run.turn = p.turns; run.best = p.S; run.span = p.span; }
   say('', '');
-  const b = frames[0], px = 1000 * MM, [dw, dh] = run.dot ||= dotSize(b), B = Stripe.beam(p, b.cols, dw); run.deg = Math.abs(p.lean) * 2 * 180 / Math.PI;
-  const arm = Math.abs(B.bend) > .1 ? px / B.bend : 0, w = dw * px, h = dh * px, top = -h * b.rows / 2;
+  const b = frames[0], px = 1000 * MM, dot = run.dot ||= dotSize(b), B = Stripe.beam(p, b.cols, dot), h = dot * px, g = h * .1, up = b.ar ? 0 : b.rows - 7; run.deg = Math.abs(p.lean) * 2 * 180 / Math.PI;
+  const y0 = ah / 2 - (up + (b.rows - up) / 2) * h, x0 = B.list[0][1] * px + aw / 2 - h / 2;      // the seven letter rows sit in the middle, accents above them
+  // The empty matrix is there while the phone is slow, like in the interface. It fades with speed, or it would fill the dark with haze.
+  const calm = Math.max(0, 1 - Math.abs(p.v) / .15) * .07;
+  if (calm > .01) { ax.globalAlpha = calm; for (let c = Math.floor(-x0 / h); x0 + c * h < aw; c++) for (let r = -Math.ceil(y0 / h); y0 + r * h < ah; r++) ax.fillRect(x0 + c * h + g, y0 + r * h + g, h - 2 * g, h - 2 * g); }
   ax.globalAlpha = B.alpha;
-  for (const [c, off, tilt] of B.list) { if (Math.abs(off * px) > aw * .8) continue; const C = S.mirror === 'on' ? b.cols - 1 - c : c;
-    ax.save(); ax.translate(aw / 2, ah / 2 + arm); if (arm) ax.rotate(tilt); else ax.translate(off * px, 0); ax.translate(0, -arm);
-    for (let r = 0; r < b.rows; r++) if (b.d[r * b.cols + C]) ax.fillRect(-w * .45, top + (r + .05) * h, w * .9, h * .9);
-    ax.restore(); }
+  for (let c = Math.max(0, Math.floor(-x0 / h)); c < b.cols && x0 + c * h < aw; c++) { const C = S.mirror === 'on' ? b.cols - 1 - c : c;
+    for (let r = 0; r < b.rows; r++) if (b.d[r * b.cols + C]) ax.fillRect(x0 + c * h + g, y0 + r * h + g, h - 2 * g, h - 2 * g); }
   ax.globalAlpha = 1;
 }
 
@@ -710,7 +666,10 @@ addEventListener('click', wake);
 
 let tick = 0, skipF = 0;
 function loop(ms) { requestAnimationFrame(loop); clock(ms); if (run) { run.fr++; drawAir(performance.now()); } else { if (hz > 90 && (skipF ^= 1)) return; const dt = Math.min(.05, (ms - tick) / 1000 || 0); if (glassOn && gl) drawGlass(dt); else drawStage(dt); } tick = ms; }
+// GitHub and the Home Screen keep old copies for a while: look for a newer version and switch to it by itself.
+async function renew() { if (framed || location.protocol !== 'https:') return; try { const t = await (await fetch(location.pathname + '?t=' + Date.now(), { cache: 'no-store' })).text(), v = +(/VERSION = (\d+)/.exec(t) || [])[1]; if (v > VERSION && !run && !location.search.includes('v=' + v)) { save(); location.replace(location.pathname + '?v=' + v); } } catch {} }
 function init() {
+  renew(); document.addEventListener('visibilitychange', () => { if (!document.hidden) renew(); });
   $('msg').value = S.text;
   if (S.img) { const i = new Image(); i.onload = () => { const c = document.createElement('canvas'); c.width = i.naturalWidth; c.height = i.naturalHeight; c.getContext('2d').drawImage(i, 0, 0); picture = c; view(); }; i.src = S.img; }
   glassMode(); view(); rate(); if (inApp) fail(AWAY); requestAnimationFrame(loop);
