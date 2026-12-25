@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Airstripe</title>
+<meta name="claude:search" content="Airstripe writes text or images in the air with a waving phone. A person types a message or loads a picture, it becomes a dot matrix, and the screen flashes it one column at a time in step with the motion sensors. Black and white pixel interface drawn as red, green and blue subpixels on separate depth layers that slide apart as the phone tilts. Also known as a persistence of vision or POV display, wave message or light painting app.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Airstripe">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAABsUlEQVR4Xu3cQW6DMBCG0dCjcP8z+Sp0G8k1yj8K1MLvbRuLFI2+hTvq6wUAAAAAAAAA/IPtk2fu+37+sdZa/wGn3s3/Nno/nwwHazIcDBkODAc55UA5yCkHykFOOQAAAAB4vOk2wY7jOH/p2/bHd66dqm1n1Z5VO1X7hrVTPTekDBkODAc55UA5yCkHykFOOVAOAAAAANZ14SZYbffJqXe1t2ETjMv52wpDhgPDQU45UA5yyoFykFMOAAAAAB7PJtiZL/7/sdpOV+2UTTAu5/qcIcOB4SCnHCgHOeVAOcgpBwAAAACPd+EmWG0fqbb79NRTtXdYO9VzQ8qQ4cBwkFMOlIOccqAc5JQD5QAAAABgXdNtgtW2mObfBKv9Xnee6rk+Z8hwYDjIKQfKQU45UA5yyoFyAAAAALCuh2yC1TamavtjtWfNf6rn+pwhw4HhIKccKAc55UA5yCkHygEAAADAupbeBJt/O+vOb9hzfc6Q4cBwkFMOlIOccqAc5JQD5QAAAABgXTbBzrTW+h/fuZ1157N6rs8ZMhwYDnLKgXKQUw6Ug5xyoBwAAAAAAABf8AvF1fOseR38lwAAAABJRU5ErkJggg==">
+<style>
+/* Idea: the phone is one column of light, so the whole interface sits on that column's dot grid.
+   White only, on black. Solid pixels = active or lit. Pixels cut by scanlines = waiting. */
+@font-face{font-family:Solid;src:url(data:font/woff2;base64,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) format("woff2")}
+@font-face{font-family:Scan;src:url(data:font/woff2;base64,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) format("woff2")}
+:root{color-scheme:dark;--bg:#000;--ink:#fff;--dim:#a3a3a3;--line:#333;--hot:#fff;--g:max(16px,env(safe-area-inset-left,0px))}
+*{box-sizing:border-box;min-width:0;margin:0}
+html,body{height:100%;background:var(--bg)}
+body{color:var(--ink);font:20px/1.4 Solid,ui-monospace,monospace;text-transform:uppercase;overflow-x:clip;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+button,input{font:inherit;color:inherit;text-transform:inherit;background:none;border:0;border-radius:0;padding:0}
+button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#glass{position:fixed;inset:0;width:100%;height:100%;z-index:5;pointer-events:none}
+.glass #msg{caret-color:transparent}
+</style>
+</head>
+<body>
+<div id="app">
+<style>
+#app{max-width:560px;margin:auto;min-height:100%;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px)}
+header{display:flex;justify-content:space-between;align-items:center;height:44px;padding-inline:var(--g)}
+h1{font:inherit;font-size:20px}
+#hz{color:var(--dim)}#gyro{height:44px;color:var(--dim)}#gyro.on{color:var(--ink)}
+#stage{display:block;width:100%;height:clamp(168px,29svh,320px);touch-action:pan-y;cursor:ew-resize}
+#read{display:flex;justify-content:space-between;gap:12px;padding:10px var(--g) 4px;color:var(--dim);min-height:39px}
+#chips{color:var(--hot);white-space:nowrap;overflow:hidden;display:flex;gap:12px}
+#chips span{font-family:Scan}#chips .on{font-family:Solid}
+#cap{white-space:nowrap}
+</style>
+<header><h1>Airstripe</h1><button id="gyro" type="button">Gyro off</button><span id="hz" aria-live="off"></span></header>
+<canvas id="stage" role="img" aria-label="Preview of the message in the air"></canvas>
+<div id="read"><div id="chips" aria-hidden="true"></div><div id="cap"></div></div>
+<p id="note" hidden></p>
+
+<style>
+#note{padding:0 var(--g);color:var(--dim)}
+main{padding:0 var(--g)}
+.big{display:flex;gap:14px;border:0;padding:0}
+.big label{position:relative;font:60px/66px Scan,monospace;color:var(--dim);cursor:pointer}
+.big input,.row input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+.big label:has(:checked){font-family:Solid;color:var(--ink)}
+label:has(:focus-visible){outline:2px solid var(--ink);outline-offset:2px}
+#msg{display:block;width:100%;height:84px;font-size:60px;color:var(--hot);border-block:1px solid var(--line);caret-color:var(--hot);outline-offset:-2px}
+#keys{display:flex;justify-content:space-between}
+#keys button,.pick button{height:62px;min-width:44px;font-size:60px;line-height:62px}
+#keys button:active{color:var(--hot)}
+.pick{display:flex;flex-wrap:wrap;align-items:center;gap:0 14px;border-block:1px solid var(--line);min-height:60px}
+.pick button{height:48px;line-height:1.4;font-size:20px;min-width:0}
+#keys button{text-align:left}
+.pick #load{height:82px;font-size:60px;color:var(--hot);width:100%;text-align:left}
+#thr{flex:1 1 80px;width:80px;appearance:none;-webkit-appearance:none;height:44px;background:linear-gradient(var(--dim) 0 0) center/100% 2px no-repeat}
+#thr::-webkit-slider-thumb{-webkit-appearance:none;width:10px;height:28px;background:var(--ink)}
+#thr::-moz-range-thumb{width:10px;height:28px;background:var(--ink);border:0;border-radius:0}
+</style>
+<main>
+<fieldset class="big"><legend class="sr">Source</legend>
+<label><input type="radio" name="src" value="text" checked>Text</label><label><input type="radio" name="src" value="image">Image</label></fieldset>
+<div id="ptext"><label class="sr" for="msg">Message</label>
+<input id="msg" type="text" maxlength="60" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" enterkeyhint="done" value="Hi ♥">
+<div id="keys"></div></div>
+<div id="pimg" hidden><input id="file" type="file" accept="image/*" class="sr" tabindex="-1" aria-label="Image file">
+<div class="pick"><button id="load" type="button">Load</button></div>
+<div class="pick" id="tone" hidden><label for="thr">Level</label><input id="thr" type="range" min="5" max="95" value="50"><button id="inv" type="button" aria-pressed="false">Invert</button><button id="dit" type="button" aria-pressed="false">Dither</button></div></div>
+<fieldset class="big"><legend class="sr">Seen by</legend>
+<label><input type="radio" name="mode" value="eye" checked>Eye</label><label><input type="radio" name="mode" value="camera">Camera</label></fieldset>
+</main>
+
+<style>
+#go{position:sticky;bottom:0;z-index:2;margin-top:8px;padding:0 0 env(safe-area-inset-bottom,0px);background:var(--bg)}
+#start{display:block;width:100%;height:84px;background:var(--hot);color:#000;font-size:60px;line-height:84px}
+#start:active{background:var(--dim)}
+#err{padding:14px var(--g);color:var(--ink);background:var(--bg);border-top:2px solid}
+#goto{display:inline-block;line-height:44px;margin-right:24px;color:inherit}
+#copy{min-height:44px;margin-top:6px;border-bottom:2px solid;overflow-wrap:anywhere;text-align:left}
+</style>
+<div id="go"><div id="err" role="alert" hidden><p id="errt"></p><a id="goto" href="https://claude.ai/artifact/PHsG67cUKApexVUAfSELwP" target="_blank" rel="noopener" hidden>Open Airstripe</a> <button id="copy" type="button" hidden>Copy link</button></div><button id="start" type="button">Wave</button></div>
+
+<style>
+#set{padding:26px var(--g) 8px}
+.row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;column-gap:16px;border-top:1px solid var(--line);min-height:52px;padding:0}
+.row>div,.row>fieldset{display:flex;gap:2px;margin-right:-6px;border:0;padding:0}
+.row fieldset label,.row div button{position:relative;padding:0 6px;line-height:44px;min-width:32px;text-align:center;font-family:Scan;color:#c4c4c4;cursor:pointer}
+.row fieldset label:has(:checked){font-family:Solid;color:var(--ink)}
+.row div button{font-family:Solid;color:var(--ink);min-width:44px}.row output{line-height:44px;min-width:60px;text-align:center}
+#how{padding:26px var(--g) 40px;color:var(--dim)}
+#how h2{font:60px/72px Solid;color:var(--ink);margin-bottom:10px}
+#how p+p{margin-top:14px}#how b{font-weight:400;color:var(--ink)}
+</style>
+<section id="set" aria-label="Settings"></section>
+<section id="how"><h2>Before you wave</h2>
+<p><b>Dark room.</b> Brightness to maximum. Night Shift and True Tone off.</p>
+<p><b>Lock portrait</b> in Control Center, or the screen turns mid wave.</p>
+<p><b>Screen to the viewer.</b> Grip the bottom edge, thumb off the glass.</p>
+<p id="hEye"><b>By eye:</b> short fast waves, 20 to 30 cm, about three swings a second. Wide waves only stretch the letters.</p>
+<p id="hCam" hidden><b>By camera:</b> fix it on a stand. Sweep once so the arc is measured, then open the shutter for 2 to 4 seconds and sweep the same way again. Hold still between sweeps.</p>
+<p id="h120" hidden><b>iPhone Pro:</b> Settings, Apps, Safari, Advanced, Feature Flags, turn off "Prefer Page Rendering Updates near 60fps", restart Safari. It doubles the columns. Brave and Chrome have no such switch and stay at 60. There, try Frames: Boost.</p>
+<p id="h30" hidden><b>The screen is running at half speed.</b> Turn off Low Power Mode.</p>
+</section>
+</div>
+
+<style>
+#run{position:fixed;inset:0;z-index:9;background:#000;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#run canvas{display:block;width:100%;height:100%}
+#slit{position:absolute;top:0;bottom:0;left:50%;overflow:hidden;contain:strict;transform:translateX(-50%)}
+#mover{transform-origin:0 0;position:absolute;left:50%;top:0;height:100%;width:0;will-change:transform,opacity}
+#mover canvas{position:absolute;top:0;left:0;width:auto;height:100%}
+#hint{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:18px;padding:var(--g);text-align:center;color:#8a8a8a;pointer-events:none;white-space:pre-line}
+#hint strong{font:40px/1.2 Solid;font-weight:400}
+</style>
+<canvas id="glass" aria-hidden="true" hidden></canvas>
+<div id="run" hidden><canvas id="air"></canvas><div id="slit" hidden><div id="mover"></div></div><div id="hint" role="status"><strong></strong><span></span></div></div>
+
+<script>
+/* ENGINE: no DOM in here. Units: metres, seconds, radians unless noted. */
+const Stripe = (() => {
+  const ROWS = 12;                       // twelve dots high, like the 2004 shell
+  const MARGIN = 0.10;                   // share of each swing kept dark at both turning points
+  const G = {"w": {"A": "01110/10001/10001/11111/10001/10001/10001", "B": "11110/10001/10001/11110/10001/10001/11110", "C": "01111/10000/10000/10000/10000/10000/01111", "D": "11110/10001/10001/10001/10001/10001/11110", "E": "11111/10000/10000/11110/10000/10000/11111", "F": "11111/10000/10000/11110/10000/10000/10000", "G": "01111/10000/10000/10011/10001/10001/01111", "H": "10001/10001/10001/11111/10001/10001/10001", "I": "111/010/010/010/010/010/111", "J": "00001/00001/00001/00001/10001/10001/01110", "K": "10001/10010/10100/11000/10100/10010/10001", "L": "10000/10000/10000/10000/10000/10000/11111", "M": "10001/11011/10101/10101/10001/10001/10001", "N": "10001/11001/11001/10101/10011/10011/10001", "O": "01110/10001/10001/10001/10001/10001/01110", "P": "11110/10001/10001/11110/10000/10000/10000", "Q": "01110/10001/10001/10001/10101/10010/01101", "R": "11110/10001/10001/11110/10100/10010/10001", "S": "01111/10000/10000/01110/00001/00001/11110", "T": "11111/00100/00100/00100/00100/00100/00100", "U": "10001/10001/10001/10001/10001/10001/01110", "V": "10001/10001/10001/10001/01010/01010/00100", "W": "10001/10001/10001/10101/10101/11011/10001", "X": "10001/10001/01010/00100/01010/10001/10001", "Y": "10001/10001/01010/00100/00100/00100/00100", "Z": "11111/00001/00010/00100/01000/10000/11111", "0": "01110/10001/10011/10101/11001/10001/01110", "1": "010/110/010/010/010/010/111", "2": "01110/10001/00001/00110/01000/10000/11111", "3": "11110/00001/00001/01110/00001/00001/11110", "4": "10001/10001/10001/11111/00001/00001/00001", "5": "11111/10000/11110/00001/00001/10001/01110", "6": "01110/10000/10000/11110/10001/10001/01110", "7": "11111/00001/00010/00010/00100/00100/00100", "8": "01110/10001/10001/01110/10001/10001/01110", "9": "01110/10001/10001/01111/00001/00001/01110", ".": "00/00/00/00/00/00/10", ",": "00/00/00/00/00/01/10", "!": "1/1/1/1/1/0/1", "?": "01110/10001/00001/00110/00100/00000/00100", ":": "0/0/1/0/1/0/0", ";": "00/00/01/00/01/01/10", "-": "000/000/000/111/000/000/000", "_": "00000/00000/00000/00000/00000/00000/11111", "+": "000/000/010/111/010/000/000", "/": "00001/00001/00010/00100/01000/10000/10000", "(": "01/10/10/10/10/10/01", ")": "10/01/01/01/01/01/10", "'": "1/1/0/0/0/0/0", "\"": "101/101/000/000/000/000/000", "&": "01100/10010/10100/01000/10101/10010/01101", "@": "01110/10001/10111/10101/10111/10000/01110", "#": "01010/01010/11111/01010/11111/01010/01010", "%": "11001/11001/00010/00100/01000/10011/10011", "*": "00000/10101/01110/11111/01110/10101/00000", "=": "000/000/111/000/111/000/000", "<": "0001/0010/0100/1000/0100/0010/0001", ">": "1000/0100/0010/0001/0010/0100/1000", "×": "00000/10001/01010/00100/01010/10001/00000", "♥": "01010/11111/11111/11111/01110/01110/00100", "★": "00100/00100/11111/01110/01110/11011/10001", "☺": "01010/01010/00000/00000/10001/10001/01110", "↗": "01111/00011/00101/01001/10001/10000/10000", "→": "00000/00100/00010/11111/00010/00100/00000", "←": "00000/00100/01000/11111/01000/00100/00000", "♪": "00110/00101/00100/00100/11100/11100/11000", "°": "010/101/010/000/000/000/000", "·": "0/0/0/1/0/0/0"}, "n": {"A": "0110/1001/1111/1001/1001", "B": "1110/1001/1110/1001/1110", "C": "1111/1000/1000/1000/1111", "D": "1110/1001/1001/1001/1110", "E": "1111/1000/1110/1000/1111", "F": "1111/1000/1110/1000/1000", "G": "1111/1000/1011/1001/1111", "H": "1001/1001/1111/1001/1001", "I": "1/1/1/1/1", "J": "0001/0001/0001/1001/1111", "K": "1001/1010/1100/1010/1001", "L": "1000/1000/1000/1000/1111", "M": "1000001/1100011/1010101/1001001/1000001", "N": "10001/11001/10101/10011/10001", "O": "0110/1001/1001/1001/0110", "P": "1111/1001/1111/1000/1000", "Q": "0110/1001/1001/1011/0111", "R": "1110/1001/1110/1010/1001", "S": "1111/1000/1111/0001/1111", "T": "11111/00100/00100/00100/00100", "U": "1001/1001/1001/1001/1111", "V": "10001/10001/01010/01010/00100", "W": "1000001/1001001/1010101/1100011/1000001", "X": "1001/1001/0110/1001/1001", "Y": "10001/01010/00100/00100/00100", "Z": "1111/0001/0110/1000/1111", "0": "1111/1001/1001/1001/1111", "1": "01/11/01/01/01", "2": "1111/0001/1111/1000/1111", "3": "1111/0001/0111/0001/1111", "4": "1001/1001/1111/0001/0001", "5": "1111/1000/1111/0001/1111", "6": "1111/1000/1111/1001/1111", "7": "1111/0001/0010/0100/0100", "8": "1111/1001/1111/1001/1111", "9": "1111/1001/1111/0001/1111", "-": "000/000/111/000/000", "+": "000/010/111/010/000", "?": "1111/0001/0111/0000/0100", "/": "0001/0001/0010/0100/1000", ".": "0/0/0/0/1", "!": "1/1/1/0/1", ":": "0/1/0/1/0", "'": "1/0/0/0/0"}};
+  // Vertical resolution is free, columns are expensive: 5 or 7 row glyphs are stretched to 12.
+  const MAP = { 5: [0,0,1,1,1,2,2,3,3,3,4,4], 7: [0,0,1,1,2,3,3,4,5,5,6,6] };
+  const MAPA = { 5: [0,1,1,2,2,3,3,4,4], 7: [0,1,1,2,3,4,5,5,6] };
+  const ACC = { '\u030c':['101','010'], '\u0301':['001','010'], '\u0308':['101','000'], '\u0302':['010','101'], '\u030a':['010','101','010'] };
+
+  // 7 row interface glyph as horizontal runs [row, column, length]; accents sit in rows -3 to -1
+  const memo = {};
+  function dots7(ch) {
+    if (ch in memo) return memo[ch];
+    const n = ch.normalize('NFD'), src = G.w[n[0]]; if (!src) return memo[ch] = /\s/.test(ch) ? null : dots7('?');
+    const rows = src.split('/').map((r, i) => [i, r]), w = rows[0][1].length, a = ACC[n[1]], o = Math.max(0, Math.floor((w - 3) / 2));
+    if (a) a.forEach((r, i) => rows.push([i - 3, '0'.repeat(o) + r]));
+    const runs = []; for (const [i, r] of rows) for (const m of r.matchAll(/1+/g)) runs.push([i, m.index, m[0].length]);
+    return memo[ch] = { w, runs };
+  }
+  const bitmap = (cols, rows) => ({ cols, rows, d: new Uint8Array(cols * rows) });
+
+  function glyph(ch, narrow) {
+    const n = ch.normalize('NFD');
+    const src = ((narrow && G.n[n[0]]) || G.w[n[0]] || G.w['?']).split('/');
+    const w = src[0].length, a0 = n[1] && ACC[n[1]], a = a0 && w === 4 ? a0.map(q => q[0] + q[1] + q[1] + q[2]) : a0, b = bitmap(w, ROWS);
+    const map = (a ? MAPA : MAP)[src.length], top = a ? 3 : 0;
+    map.forEach((s, r) => { for (let c = 0; c < w; c++) b.d[(r + top) * w + c] = +src[s][c]; });
+    if (a) { const o = Math.floor((w - a[0].length) / 2);
+      a.forEach((row, r) => { for (let c = 0; c < row.length; c++) if (row[c] === '1' && c + o >= 0 && c + o < w) b.d[r * w + c + o] = 1; }); }
+    return b;
+  }
+
+  // Breaks text into pages that fit n columns. Words stay whole when they can. n = 0 sets one endless line.
+  function pages(text, n0, narrow) {
+    const n = n0 || 1e9;
+    const gap = narrow ? 4 : 5, LET = 2, out = [];       // smear eats one dot, so no gap is under two
+    let cur = [], w = 0, label = '';
+    const flush = () => { if (cur.length) out.push({ items: cur, w, label }); cur = []; w = 0; label = ''; };
+    for (const word of text.toUpperCase().split(/\s+/).filter(Boolean)) {
+      const gl = [...word.normalize('NFC')].map(ch => ({ ch, b: glyph(ch, narrow) }));
+      const ww = gl.reduce((s, g) => s + g.b.cols + LET, -LET);
+      if (cur.length && w + gap + ww > n) flush();
+      let lead = cur.length ? gap : 0;
+      for (const g of gl) {
+        if (cur.length && w + lead + g.b.cols > n) { flush(); lead = 0; }
+        if (lead === gap) label += ' ';
+        cur.push({ x: w + lead, b: g.b }); w += lead + g.b.cols; label += g.ch; lead = LET;
+      }
+    }
+    flush();
+    // short text is spread over the swing instead of floating in the middle: wider letters, more frames per column
+    const wide = Math.max(...out.map(p => p.w)), cols = Math.max(wide, Math.min(n, Math.max(8, wide + 1)));
+    return out.map(p => {
+      const b = bitmap(n0 ? cols : p.w, ROWS), o = Math.floor((b.cols - p.w) / 2);
+      for (const it of p.items) for (let r = 0; r < ROWS; r++) for (let c = 0; c < it.b.cols; c++)
+        if (it.b.d[r * it.b.cols + c]) b.d[r * b.cols + c + it.x + o] = 1;
+      b.label = p.label; return b;
+    });
+  }
+
+  // How many columns one swing can carry: mid swing the hand crosses about 0.7 of a column per frame at most. More than 12 blur
+  // anyway, because two swings never land on exactly the same spot (both found by simulation).
+  const fit = (swing, hz) => Math.max(8, Math.min(12, Math.floor(.7 * (1 - 2 * MARGIN) * 2 / Math.PI * swing * hz)));
+
+  function solve3(A, b) { // Gaussian elimination, A is well conditioned thanks to the ridge term
+    const m = [[...A[0], b[0]], [...A[1], b[1]], [...A[2], b[2]]];
+    for (let i = 0; i < 3; i++) {
+      let p = i; for (let j = i + 1; j < 3; j++) if (Math.abs(m[j][i]) > Math.abs(m[p][i])) p = j;
+      [m[i], m[p]] = [m[p], m[i]];
+      for (let j = 0; j < 3; j++) if (j !== i) { const f = m[j][i] / m[i][i]; for (let k = i; k < 4; k++) m[j][k] -= f * m[i][k]; }
+    }
+    return m.map((r, i) => r[3] / r[i]);
+  }
+
+  /* Swing: tells where the phone is inside a back and forth wave.
+     The accelerometer gives real lateral speed but is noisy. The gyroscope is clean but does not know the
+     arm length. The filter learns the arm length from both, then trusts the gyro as far as the two agree. */
+  class Swing {
+    constructor() { this.reset(); }
+    reset() {
+      Object.assign(this, { t: 0, dt: 1 / 60, a0: 0, va: 0, dc: 0, hp: [0,0,0], w0: null, x: 0, v: 0, turns: 0, S: .32, lo: 0, hi: 0, peak: 0, dir: 0, trust: 0, th: 0, thLo: 0, thHi: 0,
+        R: [[0,0,0],[0,0,0],[0,0,0]], q: [0,0,0], yy: 0, turn: null });
+    }
+    push(t, ax, w) { // t s, ax m/s2 along the short side of the phone, w [x,y,z] rad/s
+      if (!this.t || t - this.t > .25) { this.reset(); this.t = t; this.a0 = ax; this.w0 = w; return; }
+      const raw = t - this.t; if (raw <= 0) return;
+      this.t = t; const dt = this.dt += (Math.min(.05, raw) - this.dt) * (Math.abs(raw - this.dt) > .012 ? 1 : .1);
+      const TAU = .6, k = Math.exp(-dt / TAU);
+      this.dc += (ax - this.dc) * dt / 1.5; ax -= this.dc;  // sensor bias
+      this.va = (this.va + (ax + this.a0) / 2 * dt) * k; this.a0 = ax;
+      for (let i = 0; i < 3; i++) this.hp[i] = (this.hp[i] + w[i] - this.w0[i]) * k; this.w0 = w;
+      const g = this.hp, f = Math.exp(-dt / 1.2);
+      for (let i = 0; i < 3; i++) { for (let j = 0; j < 3; j++) this.R[i][j] = this.R[i][j] * f + g[i] * g[j]; this.q[i] = this.q[i] * f + g[i] * this.va; }
+      this.yy = this.yy * f + this.va * this.va;
+      const tr = this.R[0][0] + this.R[1][1] + this.R[2][2];
+      let vg = 0; this.trust = 0;
+      if (tr > 5) {
+        const A = this.R.map((r, i) => r.map((v, j) => v + (i === j ? tr * .02 + .1 : 0))), c = solve3(A, this.q);
+        vg = c[0]*g[0] + c[1]*g[1] + c[2]*g[2];
+        const ex = c[0]*this.q[0] + c[1]*this.q[1] + c[2]*this.q[2];
+        this.trust = Math.max(0, Math.min(1, ex / (this.yy + 1e-6)));
+      }
+      const v0 = this.v, x0 = this.x;
+      this.v = this.trust * vg + (1 - this.trust) * this.va;
+      this.x += (v0 + this.v) / 2 * dt; this.th -= g[2] * dt;      // th: clockwise lean of the phone as the viewer sees it
+      this.peak = Math.max(this.peak, Math.abs(this.v));
+      if (v0 * this.v < 0) this.onTurn(t - dt * Math.abs(this.v) / (Math.abs(v0) + Math.abs(this.v)), x0, v0);
+    }
+    onTurn(t, x, v0) {
+      const last = this.turn, dir = Math.sign(v0);
+      if (this.peak < .2) return;                       // tremor, not a wave
+      if (last && dir === last.dir) return;             // wobble at the end of a swing
+      const L = last ? Math.abs(x - last.x) : 0, S = last ? t - last.t : 0;
+      if (last && (L < .03 || S < .07)) return;
+      this.peak = 0;
+      if (!last || S > 1.4) { this.turn = { t, x, dir, th: this.th }; this.turns = 1; return; }
+      const e = this.turns < 4 ? .8 : .35;
+      this.S += (S - this.S) * e;
+      const lo = Math.min(x, last.x), hi = Math.max(x, last.x);
+      this.lo += (lo - this.lo) * (this.turns < 2 ? 1 : e); this.hi += (hi - this.hi) * (this.turns < 2 ? 1 : e);
+      const up = x > last.x, tl = up ? last.th : this.th, th = up ? this.th : last.th, e1 = this.turns < 2 ? 1 : e;
+      this.thLo += (tl - this.thLo) * e1; this.thHi += (th - this.thHi) * e1;
+      this.turn = { t, x, dir, th: this.th }; this.turns++;
+    }
+    // Where the phone will be `lead` seconds after t, treating the wave as an oscillator.
+    pose(t, lead, far) {   // far: allow a longer look ahead, used to plan a whole animation
+      if (this.turns < 3 || t - this.turn.t > Math.max(.6, this.S * 2.2)) return null;
+      const w = Math.PI / this.S, A = Math.max(.01, (this.hi - this.lo) / 2), X = this.x - (this.hi + this.lo) / 2;
+      const h = Math.min(far ? .5 : .12, Math.max(-.05, t - this.t + lead - Math.atan(1 / (w * .6)) / w)), c = Math.cos(w * h), s = Math.sin(w * h);
+      const xp = X * c + this.v / w * s, vp = this.v * c - X * w * s, lean = Math.max(-.9, Math.min(.9, (this.thHi - this.thLo) / 2));
+      return { lean, th: lean * Math.max(-1, Math.min(1, xp / A)), p: (xp / A + 1) / 2, speed: vp / (2 * A), dir: Math.sign(vp), span: 2 * A, turns: this.turns, S: this.S };
+    }
+  }
+
+  /* Arc: slow sweeps for a long exposure. The first one is only measured. Every later one is written across the angle the
+     person really sweeps, and refines it. Gyro only, so columns sit at fixed angles however uneven the hand is. */
+  class Arc {
+    constructor(deg) { this.fixed = deg || 0; this.arc = this.fixed; this.reset(); }
+    reset() { this.state = 'ready'; this.a = 0; this.t = 0; this.n = 0; this.quiet = 0; this.rate = 0; this.axis = 2; this.sweeps = 0; }
+    push(t, w) { // w deg/s
+      const dt = this.t ? Math.min(.05, t - this.t) : 0; this.t = t;
+      const big = Math.abs(w[1]) > Math.abs(w[2]) ? 1 : 2, signed = ax => ax === 1 ? w[1] : -w[2];     // turning about the long side, or like a wiper
+      if (this.state === 'ready') {
+        const r = signed(big); this.n = Math.abs(r) > 12 ? this.n + 1 : 0; this.a = this.n ? this.a + r * dt : 0;
+        if (this.n >= 3) { this.state = 'sweep'; this.axis = big; this.dir = Math.sign(r); this.rate = r; this.quiet = 0; }
+      } else if (this.state === 'sweep') {
+        const r = signed(this.axis); this.a += (r + this.rate) / 2 * dt; this.rate = r;
+        this.quiet = r * this.dir < 5 ? this.quiet + dt : 0;
+        if (this.quiet > .12) { const got = Math.abs(this.a); if (got > 12) { this.sweeps++; if (!this.fixed) this.arc = this.arc ? this.arc + (got - this.arc) * .5 : got; } this.state = 'rest'; this.quiet = 0; this.a = 0; }
+      } else { this.quiet = Math.max(Math.abs(w[1]), Math.abs(w[2])) < 10 ? this.quiet + dt : 0; if (this.quiet > .45) { this.state = 'ready'; this.n = 0; this.a = 0; } }
+    }
+    pose(t, lead) {
+      if (this.state !== 'sweep' || !this.arc) return null;
+      const f = (this.a + this.rate * Math.min(.12, Math.max(0, t - this.t + lead))) * this.dir / this.arc; if (f > 1) return null;
+      return { u: this.dir > 0 ? f : 1 - f, speed: this.rate / this.arc };
+    }
+  }
+
+  // Column indexes to light for a frame that lasts T seconds.
+  function columns(u, speed, T, n) {
+    if (u < 0 || u >= 1) return [];
+    const half = Math.abs(speed) * T * n / 2, c = u * n, out = [];
+    for (let i = Math.ceil(c - half - .5); i + .5 < c + half; i++) if (i >= 0 && i < n) out.push(i);
+    return out.length ? out : [Math.floor(c)];
+  }
+  /* Geometry of the swing. The phone rides on an arc: it leans by th and drops at both ends. Returns the lean, how far the phone
+     sits below its highest point, and the tallest upright text that stays on a screen of height h (metres) all along the arc. */
+  function arcFit(pose, h) {
+    const A = pose.span / 2, a = pose.lean, e = Math.abs(a) * (1 - 2 * MARGIN), R = Math.abs(a) > .03 ? A / a : 0;   // R < 0: pivot above
+    const drop = th => R ? R * (1 - Math.cos(th)) : 0, D = drop(e), tall = Math.max(h * .45, h * Math.cos(e) - Math.abs(D));
+    return { th: pose.th, y: drop(pose.th) - D / 2, tall, deg: Math.abs(a) * 2 * 180 / Math.PI };
+  }
+  const zone = pose => ({ u: (pose.p - MARGIN) / (1 - 2 * MARGIN), speed: pose.speed / (1 - 2 * MARGIN) });
+
+  /* What to light for one frame of a wave. Each column is shifted sideways on the screen so it lands on its own
+     fixed spot in the air, instead of wherever the phone happened to be when the frame came. */
+  function beam(mode, pose, T, n, prev) {
+    const z = zone(pose), pitch = pose.span * (1 - 2 * MARGIN) / n, at = c => (c + .5 - z.u * n) * pitch;
+    const alpha = Math.max(.12, Math.sqrt(Math.max(0, 1 - (2 * pose.p - 1) ** 2)));   // slow ends would look brighter
+    let cs;
+    if (mode === 'window') cs = Array.from({ length: n }, (_, i) => i);
+    else {
+      cs = columns(z.u, z.speed, T, n);
+      if (prev && prev.dir === pose.dir && prev.turns === pose.turns && cs.length) // never skip a column
+        for (let c = prev.c + pose.dir, k = 0; k < 3 && c >= 0 && c < n && (cs[0] - c) * pose.dir > 0; c += pose.dir, k++) if (!cs.includes(c)) cs.push(c);
+    }
+    const lead = cs.length ? (pose.dir > 0 ? Math.max(...cs) : Math.min(...cs)) : prev && prev.turns === pose.turns ? prev.c : (pose.dir > 0 ? -1 : n);
+    return { list: cs.map(c => [c, at(c)]), pitch, alpha, prev: { c: lead, dir: pose.dir, turns: pose.turns } };
+  }
+
+  return { ROWS, MARGIN, dots7, arcFit, beam, bitmap, glyph, pages, fit, Swing, Arc, columns, zone };
+})();
+
+</script>
+<script>
+{
+const $ = id => document.getElementById(id), KEY = 'airstripe1';
+const S = { src:'text', mode:'eye', text:'Hi ♥', frames:'normal', glass:'high', ok:false, beam:'stripe', way:'both', cols:'auto', arc:'auto', detail:'24', mirror:'off', sync:45, thr:50, inv:false, dit:false, img:'', swing:0 };
+const boot = saved => { try { Object.assign(S, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch {} Object.assign(S, saved || {}); init(); };
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} };
+
+/* ---------- refresh rate ---------- */
+let hz = 60, last = 0; const gaps = [];
+function clock(t) { if (last) { gaps.push(t - last); if (gaps.length > 40) gaps.shift(); } last = t;
+  if (gaps.length > 20) { const m = 1000 / [...gaps].sort((a, b) => a - b)[gaps.length >> 1], near = [30, 60, 90, 120].reduce((a, b) => Math.abs(b - m) < Math.abs(a - m) ? b : a);
+    if (near !== hz) { hz = near; rate(); } } }
+function rate() { $('hz').textContent = hz + ' Hz'; $('h120').hidden = hz !== 60; $('h30').hidden = hz > 30; build(); }
+
+/* ---------- message to dots ---------- */
+let picture = null, frames = [];              // frames: one bitmap per swing page
+const clean = s => s.replace(/[❤♡💕💖]\uFE0F?/gu, '♥').replace(/[⭐🌟☆]\uFE0F?/gu, '★').replace(/[🙂😀😊😁😃]/gu, '☺').replace(/[“”„]/g, '"').replace(/[’‘]/g, "'").replace(/[–—]/g, '-').replace(/\uFE0F/g, '');
+const boost = () => S.frames === 'boost', rateNow = () => boost() ? Math.max(120, hz) : hz;
+const auto = () => S.cols === 'auto' ? Stripe.fit(S.swing || .32, rateNow()) : +S.cols;
+function build(n = auto()) {
+  if (S.src === 'image' && picture) frames = [dots(S.mode === 'eye' ? n : 0)];
+  else { const t = S.src === 'image' ? '♥' : clean(S.text); frames = S.mode === 'eye' ? Stripe.pages(t, n, true) : Stripe.pages(t, 0, false); }
+  if (!frames.length) frames = [Stripe.bitmap(S.mode === 'eye' ? n : 8, Stripe.ROWS)];
+  if (page >= frames.length) page = 0;
+  caption();
+}
+const BAYER = [0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5];
+function dots(n) {
+  const rows = +S.detail, ar = picture.width / picture.height, cols = n || Math.max(6, Math.min(96, Math.round(rows * ar)));
+  const k = 6, c = document.createElement('canvas'); c.width = cols * k; c.height = rows * k;
+  const x = c.getContext('2d', { willReadFrequently: true }); x.imageSmoothingQuality = 'high'; x.drawImage(picture, 0, 0, c.width, c.height);
+  const p = x.getImageData(0, 0, c.width, c.height).data, g = new Float32Array(cols * rows);
+  for (let i = 0; i < p.length; i += 4) { const q = i >> 2, a = p[i+3] / 255; g[Math.floor(q / c.width / k) * cols + Math.floor(q % c.width / k)] += (.3 * p[i] + .59 * p[i+1] + .11 * p[i+2]) * a / 255 / k / k; }
+  const s = [...g].sort((a, b) => a - b), lo = s[Math.floor(s.length * .02)], hi = s[Math.ceil(s.length * .98) - 1], b = Stripe.bitmap(cols, rows);
+  for (let i = 0; i < g.length; i++) { let v = hi - lo < .02 ? g[i] : (g[i] - lo) / (hi - lo); if (S.inv) v = 1 - v;
+    const t = S.thr / 100; b.d[i] = +(v > (S.dit ? t + ((BAYER[(Math.floor(i / cols) % 4) * 4 + i % cols % 4] + .5) / 16 - .5) * .8 : t)); }
+  b.label = 'Image'; b.ar = ar; return b;
+}
+let arcSeen = 0; const secs = b => Math.max(.8, 2 * b.cols / hz);
+function caption() {
+  const b = frames[0];
+  $('cap').textContent = S.mode === 'eye' ? b.cols + ' columns a swing' : (arcSeen ? Math.round(arcSeen) + '° sweep' : 'Measures your sweep');
+  $('note').hidden = !note; $('note').textContent = note;
+  $('chips').replaceChildren(...(S.mode === 'eye' && frames.length > 1 ? frames.map((f, i) => { const e = document.createElement('span'); e.textContent = f.label; e.className = i === page ? 'on' : ''; return e; }) : []));
+}
+const chip = () => [...$('chips').children].forEach((e, i) => { e.className = i === page ? 'on' : ''; if (i === page && $('chips').scrollWidth > $('chips').clientWidth) $('chips').scrollLeft = e.offsetLeft - $('chips').offsetLeft; });
+
+/* ---------- stage: the stripe writes the message, dots stay as an afterglow ---------- */
+let note = '', page = 0, W = 0, H = 0, mem = new Float32Array(0), gridKey = '', hand = null, phase = 0, prevC = -1;
+const stage = $('stage'), sx = stage.getContext('2d'), still = matchMedia('(prefers-reduced-motion:reduce)');
+const sized = new ResizeObserver(() => { const r = Math.min(3, devicePixelRatio || 1) * 2; W = Math.ceil(stage.clientWidth / 2); H = Math.floor(stage.clientHeight / 6) * 3; stage.width = W * r; stage.height = H * r; sx.setTransform(r, 0, 0, r, 0, 0); }); sized.observe(stage);
+stage.addEventListener('pointerdown', e => { hand = e.offsetX / 2; });
+stage.addEventListener('pointermove', e => { if (hand !== null) hand = e.offsetX / 2; });
+for (const k of ['pointerup', 'pointercancel', 'pointerleave']) stage.addEventListener(k, () => hand = null);
+function drawStage(dt, x = sx) {                  // everything in whole panel pixels
+  if (!W || !frames.length) return;
+  const b = frames[page], n = b.cols, m = b.rows, squash = b.ar ? b.ar * m / n : S.mode === 'eye' ? 2 : 1;  // dot width to height in the air
+  const room = Math.floor((W - 14) / n), ch = [6, 3, 2, 1].find(c => c * m <= H - 3 && room >= c * squash * .7) || 3, cw = Math.max(ch, Math.min(room, Math.round(ch * squash)));   // 3 cells = one beam line
+  const gc = Math.max(n + 2, Math.ceil(W / cw) + 2), oc = Math.floor((gc - n) / 2), or = Math.max(0, Math.ceil((H / ch - m) / 2)), gr = m + 2 * or;
+  const key = [gc, gr, n, m].join(); if (key !== gridKey) { gridKey = key; mem = new Float32Array(gc * gr); prevC = -1; }
+  const lit = (c, r) => c >= oc && c < oc + n && r >= or && r < or + m && b.d[(r - or) * n + c - oc], was = Math.floor(phase), run1 = still.matches && hand === null;
+  if (!run1 && hand === null) phase += dt / (S.mode === 'eye' ? 1.1 : Math.max(2.2, n / 30));
+  if (Math.floor(phase) !== was && Math.floor(phase) % 2 === 0 && frames.length > 1) { page = (page + 1) % frames.length; chip(); return drawStage(0, x); }
+  const over = Math.max(0, n * cw - W + 16), f = run1 ? 0 : hand !== null ? hand / W : .5 - .5 * Math.cos(phase * Math.PI);   // long lines slide under the stripe
+  const x0 = Math.round(W / 2 - (oc + n / 2) * cw + (over ? over * (.5 - f) : 0)), y0 = Math.floor((H - gr * ch) / 6) * 3;
+  let pos = null;
+  if (run1) { for (let c = 0; c < gc; c++) for (let r = 0; r < gr; r++) mem[r * gc + c] = lit(c, r) ? 1 : 0; }
+  else {
+    const edge = Math.max(W / 2 - (n / 2 + 1.5) * cw, 7), wide = W - 2 * edge; pos = hand !== null ? hand : edge + wide * f;
+    const c = Math.floor((pos - x0) / cw), a = prevC < 0 ? c : Math.min(prevC, c), z = prevC < 0 ? c : Math.max(prevC, c); prevC = c;
+    const fade = Math.exp(-dt / .5); for (let i = 0; i < mem.length; i++) if (mem[i] > .6) mem[i] = Math.max(.6, .6 + (mem[i] - .6) * fade);
+    for (let q = Math.max(0, a); q <= Math.min(gc - 1, z); q++) for (let r = 0; r < gr; r++) mem[r * gc + q] = lit(q, r) ? 1.6 : 0;
+  }
+  if (x === sx) x.clearRect(0, 0, W, H);
+  const dw = cw < 4 ? cw : cw - Math.max(2, Math.round(cw * .28)), dh = ch > 3 ? ch / 2 : ch;
+  x.fillStyle = '#2b2b2b'; for (let r = 0; r < gr; r++) for (let c = 0; c < gc; c++) if (!mem[r * gc + c]) x.fillRect(x0 + c * cw, y0 + r * ch, dw, dh);
+  x.fillStyle = '#fff'; for (let r = 0; r < gr; r++) for (let c = 0; c < gc; c++) { const v = mem[r * gc + c]; if (v) { x.globalAlpha = Math.min(1, v); x.fillRect(x0 + c * cw, y0 + r * ch, dw, dh); } }
+  x.globalAlpha = 1; if (pos !== null) x.fillRect(Math.round(pos), 0, 2, H);
+}
+
+/* ---------- motion ---------- */
+let perm = null, granted = false, heard = 0; const UA = navigator.userAgent;
+const ios = /iPhone|iPad|iPod/.test(UA) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const hosted = !!window.claude?.use, inApp = hosted && (/Claude/i.test(UA) || (ios && !/Safari\//.test(UA)));   // app web views carry no Safari token
+const PAGE = 'https://claude.ai/artifact/PHsG67cUKApexVUAfSELwP', LINK = hosted || (() => { try { return self !== top; } catch { return true; } })() ? PAGE : location.href;
+const flag = v => { try { return v === undefined ? sessionStorage.getItem('airstripe-asked') : v ? sessionStorage.setItem('airstripe-asked', 1) : sessionStorage.removeItem('airstripe-asked'); } catch {} };
+const permReady = hosted ? Promise.resolve(claude.use('permissions')).then(async p => { perm = p; granted = (await stateOf()) === 'granted'; if (flag()) { flag(false); fail('Ready. Press the white button now and allow motion in the iPhone popup.'); } return p; }).catch(() => null) : Promise.resolve(null);
+async function stateOf() { try { return await perm?.state?.('motion'); } catch { return undefined; } }
+const swing = new Stripe.Swing(); let arc = new Stripe.Arc(0), run = null;
+function motion(e) {
+  const r = e.rotationRate, a = e.acceleration; if (!r || r.alpha === null) return;
+  const t = performance.now() / 1000; heard = t; if (!S.ok) { S.ok = true; save(); }
+  if (!run) return lean(t, [r.alpha, r.beta, r.gamma]);
+  // WebKit: alpha, beta, gamma = x, y, z. Core Motion reports acceleration with the opposite sign to the W3C text.
+  if (run.mode === 'eye') swing.push(t, (a?.x || 0) * (ios ? -1 : 1), [r.alpha, r.beta, r.gamma].map(v => v * Math.PI / 180));
+  else arc.push(t, [r.alpha, r.beta, r.gamma]);
+}
+function fail(m, link, page) { $('errt').textContent = m; $('goto').hidden = !page; $('copy').hidden = !link; $('copy').textContent = 'Copy link'; $('err').hidden = false; }
+$('copy').addEventListener('click', async () => { try { await navigator.clipboard.writeText(LINK); $('copy').textContent = 'Copied'; } catch { $('copy').textContent = LINK; } });
+const AWAY = 'You are inside the Claude app. It blocks the motion sensors, so no popup can appear. Open Safari, type claude.ai, sign in, and find Airstripe under Artifacts.';
+const wait = (p, ms) => Promise.race([p, new Promise(r => setTimeout(r, ms, null))]);
+/* Two locks when embedded in claude.ai, one when self hosted:
+   1. claude.ai must pass the sensors to this frame (its own popup, takes effect when the page loads again)
+   2. iOS must let the site use motion (DeviceMotionEvent.requestPermission, only straight from a tap)
+   Trap: if lock 1 is closed, Safari answers lock 2 with "denied" at once and shows no popup. A real refusal takes a person
+   longer than a blink, so a fast "denied" inside a frame means lock 1, whatever claude.ai reports. */
+const framed = (() => { try { return self !== top; } catch { return true; } })(), VERSION = 8;
+const tries = v => { try { if (v === undefined) return +sessionStorage.getItem('airstripe-tries') || 0; sessionStorage.setItem('airstripe-tries', v); } catch {} return 9; };
+let trace = '', cancelled = false;
+async function openFrame() { // lock 1. Ends in a reload, or in a message
+  if (!perm) { fail('Asking claude.ai for motion access'); await wait(permReady, 6000); }
+  const st = await stateOf(); trace += ` C:${st ?? 'none'}`;
+  if (!perm) return fail('This is only a file preview. It never gets the motion sensors. Open the real page:' + code(), true, true);   // no permission service: not the artifact page
+  if (st === 'unavailable') return fail('claude.ai does not pass motion to this view. Open the page in Safari, not inside another app.' + code(), true);
+  if (st === 'denied') return fail('Motion is blocked for this page. Open the Permissions menu of the artifact on claude.ai, allow motion, then reload.' + code());
+  save(); flag(true);
+  if (perm?.request) try { await perm.request(['motion']); } catch (e) { trace += ` R:${e?.name || 'error'}`; }
+  const now = await stateOf(); granted = now === 'granted'; trace += ` C2:${now ?? 'none'}`;
+  if (now === 'denied') { flag(false); return fail('Motion was not allowed. Open the Permissions menu of the artifact on claude.ai to change it.' + code()); }
+  const n = tries(); if (n < 2) { tries(n + 1); fail('Loading the page again with motion on'); setTimeout(() => location.reload(), 350); return; }
+  flag(false); fail('claude.ai does not pass the sensors to this page. That is not your setting and not Safari. Host the file on its own address, there it needs only the iPhone popup.' + code());
+}
+const code = () => ` (${trace.trim()} v${VERSION})`;
+async function allow() {
+  $('err').hidden = true; trace = ''; const D = window.DeviceMotionEvent;
+  if (inApp) return fail(AWAY);
+  if (!D) return fail(isSecureContext ? 'This device has no motion sensor. Open the page on the iPhone.' : 'Motion needs an https address.', hosted);
+  removeEventListener('devicemotion', motion); addEventListener('devicemotion', motion);     // listening alone also makes claude.ai ask
+  if (perm && !granted) return openFrame();
+  if (D.requestPermission) {
+    const t = performance.now(); let ask; try { ask = await D.requestPermission(); } catch (e) { ask = e.name || 'error'; }
+    const ms = Math.round(performance.now() - t); trace = `I:${ask} ${ms}ms`;
+    if (ask === 'denied' && ms < 300 && !cancelled) return framed ? openFrame() : fail('iOS remembers an earlier refusal and shows no popup. Close Safari fully from the app switcher, open the page again and press allow.' + code());
+    if (ask === 'denied') return cancelled = true, fail('You pressed cancel in the iPhone popup. iOS remembers that until Safari is closed fully from the app switcher.' + code());
+    if (ask !== 'granted') return fail('iOS wants a fresh tap. Press the white button once more.' + code());
+  } else if (hosted && !granted) return openFrame();
+  tries(0); $('err').hidden = true; return true;
+}
+const live = () => performance.now() / 1000 - heard < .7 && heard > 0;
+const silent = () => fail(hosted && ios ? 'iOS said yes but sends no data. Some iOS 26 versions do this to pages inside claude.ai. Update iOS or host the file yourself.' + code() : 'No motion data. Open the page on the iPhone in Safari.', hosted);
+async function start(test) { if (await allow() !== true) return; const t0 = performance.now() / 1000; open(test); setTimeout(() => { if (run && heard < t0) { stop(); silent(); } }, 1500); }
+$('gyro').addEventListener('click', async () => { if (live()) return fail('Motion is already allowed. iOS does not ask twice, so no popup is needed.'); if (await allow() === true) setTimeout(() => { if (!live()) silent(); }, 1500); });
+setInterval(() => { const on = live(), g = $('gyro'); if (g.classList.contains('on') !== on) { g.classList.toggle('on', on); g.textContent = on ? 'Gyro on' : 'Gyro off'; } }, 400);
+
+/* ---------- the stripe itself ---------- */
+const air = $('air'), ax = air.getContext('2d', { alpha: false }) , hint = $('hint'), say = (a, b) => { const [x, y] = hint.children; if (x.textContent !== a) x.textContent = a; if (y.textContent !== b) y.textContent = b; hint.hidden = !a; };
+const MM = (devicePixelRatio >= 3 ? 6.04 : 6.42);        // css px per mm on iPhones
+let lock = null, aw = 0, ah = 0;
+const fitAir = () => { const r = Math.min(2, devicePixelRatio || 1); aw = innerWidth; ah = innerHeight; air.width = aw * r; air.height = ah * r; ax.setTransform(r, 0, 0, r, 0, 0); };
+addEventListener('resize', () => run && fitAir());
+function open(test) {
+  const mode = test ? 'eye' : S.mode; build(); swing.reset(); page = 0;
+  run = { mode, test, n: auto(), t: 0, since: performance.now(), pageAt: 0, turn: 0, prev: null, best: 0, fr: 0 };
+  if (mode === 'camera') arc = new Stripe.Arc(S.arc === 'auto' ? 0 : +S.arc);
+  $('run').hidden = false; $('app').inert = true; fitAir(); say('', '');
+  try { navigator.wakeLock?.request('screen').then(l => { if (run) lock = l; else l.release(); }, () => {}); } catch {}
+  try { $('run').requestFullscreen?.()?.catch?.(() => {}); } catch {}
+}
+function stop() {
+  if (!run) return; if (run.mode === 'eye' && run.best) { S.swing = run.best; save(); }
+  if (run.mode === 'eye' && run.best) note = `${(1 / run.best).toFixed(1)}/s ${Math.round(run.span * 100)} cm ${Math.round(run.deg || 0)}° ${Math.round(run.fr / Math.max(.1, (performance.now() - run.since) / 1000))} fps`;
+  unhang(); run = null; $('run').hidden = true; $('app').inert = false; if (arc.sweeps && arc.arc) arcSeen = arc.arc; lock?.release?.(); lock = null; if (document.fullscreenElement) document.exitFullscreen?.().catch(() => {}); page = 0; build();
+}
+let tap = 0;
+$('run').addEventListener('pointerdown', e => { e.preventDefault(); if (!run) return; const now = performance.now();
+  if (run.test) { if (e.clientY < innerHeight * .3) return stop(); S.sync = Math.max(-20, Math.min(110, S.sync + (e.clientX > innerWidth / 2 ? 5 : -5))); save(); settings(); return; }
+  if (now - tap < 350 && now - run.since > 500) stop(); tap = now; });
+addEventListener('keydown', e => { if (e.key === 'Escape') stop(); });
+document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); });
+
+function column(b, c, x, w, alpha, tall) { const h = (tall || ah) / b.rows, y0 = tall ? -tall / 2 : 0, C = S.mirror === 'on' ? b.cols - 1 - c : c; ax.globalAlpha = alpha; for (let r = 0; r < b.rows; r++) if (b.d[r * b.cols + C]) ax.fillRect(x - w / 2, y0 + r * h + h * .12, w, h * .76); ax.globalAlpha = 1; }
+/* Boost: scripts are held at 60 per second, the compositor is not. So the message hangs behind a narrow slit and the
+   compositor gets the next quarter second of counter motion in advance. The script only corrects it when it drifts. */
+const slit = $('slit'), mover = $('mover'), CELL = 24; let plan = null;
+function hang(b) { if (plan?.b === b) return; const r = 2, c = document.createElement('canvas'); c.width = b.cols * CELL * r; c.height = Math.round(ah * r); c.style.width = b.cols * CELL + 'px';
+  const x = c.getContext('2d'), h = c.height / b.rows; x.fillStyle = '#fff'; for (let q = 0; q < b.cols; q++) { const C = S.mirror === 'on' ? b.cols - 1 - q : q; for (let i = 0; i < b.rows; i++) if (b.d[i * b.cols + C]) x.fillRect((q + .25) * CELL * r, (i + .12) * h, CELL * r * .5, h * .76); }
+  mover.replaceChildren(c); plan = { b, an: null, until: 0, at: null, made: 0 }; }
+function unhang() { plan?.an?.cancel(); plan = null; slit.hidden = true; mover.replaceChildren(); }
+function float(b, now, lead) {
+  hang(b); const p = swing.pose(now, lead); if (!p) return;
+  const px = 1000 * MM, k = (1 - 2 * Stripe.MARGIN) * p.span * px / b.cols / CELL, shift = q => (.5 - q.p) * p.span * px - b.cols * CELL * k / 2, G0 = Stripe.arcFit(p, ah / px); run.deg = G0.deg;
+  slit.hidden = false; const w = Math.round(Math.max(24, Math.min(aw, 1.25 * Math.PI / p.S * p.span / 2 / 60 * px))); if (Math.abs((plan.w || 0) - w) > 6) { plan.w = w; slit.style.width = w + 'px'; }
+  const off = plan.at ? Math.abs(plan.at(now) - shift(p)) : 1e9, stale = plan.until - now < .06 || plan.dirs !== p.turns;
+  if (now - plan.made < .03 || (!stale && off < CELL * k * .2)) return;
+  const D = .25, M = 24, xs = [], fr = []; for (let i = 0; i <= M; i++) { const q = swing.pose(now, lead + D * i / M, true), x = shift(q); xs.push(x);
+    const G = Stripe.arcFit(q, ah / px), m = G.tall * px / ah;
+    fr.push({ transform: `translateY(${ah / 2}px) rotate(${(-G.th).toFixed(4)}rad) translate(${x.toFixed(2)}px, ${(-G.y * px - ah * m / 2).toFixed(2)}px) scale(${k.toFixed(4)}, ${m.toFixed(4)})`, opacity: S.way === 'one' && q.dir < 0 ? 0 : Math.max(.35, Math.sqrt(Math.max(0, 1 - (2 * q.p - 1) ** 2))) }); }
+  const old = plan.an; plan.an = mover.animate(fr, { duration: D * 1000, fill: 'both', easing: 'linear' }); old?.cancel();
+  plan.at = t => { const f = Math.max(0, Math.min(M, (t - now) / D * M)), i = Math.min(M - 1, Math.floor(f)); return xs[i] + (xs[i + 1] - xs[i]) * (f - i); };
+  plan.made = now; plan.until = now + D; plan.dirs = p.turns; plan.count = (plan.count || 0) + 1;
+}
+function drawAir(ms) {
+  const now = performance.now() / 1000, T = 1 / hz, lead = S.sync / 1000 + (T - 1 / 60) / 2;
+  ax.fillStyle = '#000'; ax.fillRect(0, 0, aw, ah); ax.fillStyle = '#fff';
+  if (aw > ah) return say('Lock portrait', 'Control Center, rotation lock, then turn the phone upright');
+  if (run.mode === 'camera') {
+    const b = frames[0], p = arc.pose(now, lead), slow = 'Take about ' + secs(b).toFixed(1) + ' s. Double tap to stop';
+    if (!arc.arc) return say('Sweep once', 'Move like you will in the photo. I measure the arc.\n\n' + slow);
+    if (arc.state === 'sweep' || arc.fixed && !run.told) run.told ||= ms;
+    if (arc.state !== 'sweep') { if (arc.sweeps !== run.seen) { run.seen = arc.sweeps; if (arc.sweeps < 2) run.told = ms; } return ms - run.told < 2600 ? say(Math.round(arc.arc) + '°', 'Text now fits this sweep. When the screen goes dark, open the shutter and sweep again.\n\n' + slow) : say('', ''); }
+    say('', ''); if (!p) return;
+    const u = (p.u - .07) / .86, v = p.speed / .86; if (u < 0 || u >= 1) return;
+    const per = Math.abs(v) * T * b.cols, f = u * b.cols % 1; if (per < .45 && (f < .2 || f > .8)) return;  // dark gap keeps the dots apart
+    for (const c of Stripe.columns(u, v, T, b.cols)) column(b, c, aw / 2, Math.min(aw * .3, ah / b.rows * .76), 1);
+    return;
+  }
+  const p = swing.pose(now, lead);
+  if (!p) { run.prev = null; if (plan) unhang(); return run.test ? say(S.sync + ' ms', 'Wave at a mirror.\nTwo lines: tap left or right until they merge into one.\n\nTap the top to finish') : say('Wave', 'Left and right, short and fast\n\nDouble tap to stop'); }
+  say('', '');
+  if (p.turns !== run.turn) {                       // pages change only at a turning point, in the dark
+    run.turn = p.turns; if (p.turns > 6) { run.best = p.S; run.span = p.span; }
+    if (!run.test && now - run.pageAt > 1.4 && p.turns % 2) { run.pageAt = now; page = (page + 1) % frames.length;
+      if (S.cols === 'auto') { const n = Stripe.fit(p.S, rateNow()); if (Math.abs(n - run.n) > Math.max(1, run.n * .2)) { run.n = n; build(n); } } }
+  }
+  const b = run.test ? run.line ||= (() => { const l = Stripe.bitmap(9, 12); for (let r = 0; r < 12; r++) l.d[r * 9 + 4] = 1; return l; })() : frames[page];
+  if (boost() && !run.test) return float(b, now, lead);
+  const B = Stripe.beam(run.test ? 'stripe' : S.beam, p, T, b.cols, run.prev); run.prev = B.prev;
+  if (S.way === 'one' && p.dir < 0) return;
+  const px = 1000 * MM, w = Math.min(B.pitch * .5, .014) * px, F = Stripe.arcFit(p, ah / px); run.deg = F.deg;
+  ax.save(); ax.translate(aw / 2, ah / 2); ax.rotate(-F.th); ax.translate(0, -F.y * px);   // the page stays upright in the air while the phone leans and drops
+  for (const [c, off] of B.list) column(b, c, off * px, w, B.alpha, F.tall * px); ax.restore();
+}
+
+/* ---------- controls ---------- */
+const ROWS = [
+  ['beam', 'Beam', ['stripe', 'window'], 'eye'], ['frames', 'Frames', ['normal', 'boost'], 'eye'], ['cols', 'Columns', ['auto', '6', '8', '12', '16'], 'eye'], ['way', 'Draw on', [['both', 'both ways'], ['one', 'one way']], 'eye'],
+  ['glass', 'Depth', ['off', 'low', 'high']], ['detail', 'Image rows', ['12', '24', '48'], 'image'], ['arc', 'Arc', ['auto', ['45', '45°'], ['60', '60°'], ['90', '90°']], 'camera'], ['mirror', 'Mirror', ['off', 'on']] ];
+function settings() {
+  $('set').innerHTML = ROWS.filter(r => !r[3] || r[3] === S.mode || r[3] === S.src).map(([k, name, o]) => `<div class="row"><span>${name}</span><fieldset><legend class="sr">${name}</legend>${o.map(v => [].concat(v)).map(([v, l = v]) => `<label><input type="radio" name="${k}" value="${v}" ${S[k] === v ? 'checked' : ''}>${l}</label>`).join('')}</fieldset></div>`).join('')
+    + `<div class="row"><span>Sync</span><div><button type="button" data-d="-5" aria-label="Sync earlier">-</button><output>${S.sync} ms</output><button type="button" data-d="5" aria-label="Sync later">+</button>${S.mode === 'eye' ? '<button type="button" id="line">Test</button>' : ''}</div></div>`;
+}
+$('set').addEventListener('change', e => { const { name, value } = e.target; if (!(name in S)) return; S[name] = value; save(); if (name === 'glass') glassMode(); build(); });
+$('set').addEventListener('click', e => { const d = e.target.dataset?.d; if (d) { S.sync = Math.max(-20, Math.min(110, S.sync + +d)); save(); $('set').querySelector('output').textContent = S.sync + ' ms'; } else if (e.target.id === 'line') start(true); });
+function view() {
+  document.querySelectorAll('[name=src],[name=mode]').forEach(i => i.checked = S[i.name] === i.value);
+  $('ptext').hidden = S.src !== 'text'; $('pimg').hidden = S.src !== 'image'; $('tone').hidden = !picture; $('load').textContent = picture ? 'Replace' : 'Load';
+  for (const k of ['inv', 'dit']) { $(k).setAttribute('aria-pressed', S[k]); $(k).style.cssText = S[k] ? 'color:var(--ink)' : 'color:#c4c4c4;font-family:Scan'; } $('thr').value = S.thr;
+  $('start').textContent = S.mode === 'eye' ? 'Wave' : 'Sweep'; $('hEye').hidden = S.mode !== 'eye'; $('hCam').hidden = S.mode === 'eye'; settings(); page = 0; build();
+}
+document.querySelector('main').addEventListener('change', e => { const { name, value } = e.target; if (name !== 'src' && name !== 'mode') return;
+  S[name] = value; if (name === 'src' && value === 'image') S.mode = 'camera'; if (name === 'src' && value === 'text') S.mode = 'eye'; save(); view(); });
+$('msg').addEventListener('input', e => { S.text = e.target.value; page = 0; phase = 0; save(); build(); });
+$('msg').addEventListener('keydown', e => { if (e.key === 'Enter') e.target.blur(); });
+$('keys').innerHTML = [['♥','Heart'],['★','Star'],['☺','Smile'],['↗','Arrow'],['♪','Note'],['×','Clear']].map(([c, n]) => `<button type="button" data-c="${c}" aria-label="${n}">${c}</button>`).join('');
+$('keys').addEventListener('click', e => { const c = e.target.dataset.c, m = $('msg'); if (!c) return; if (c === '×') m.value = ''; else if (m.value.length < 60) m.setRangeText(c, m.selectionStart ?? m.value.length, m.selectionEnd ?? m.value.length, 'end'); m.dispatchEvent(new Event('input')); });
+$('load').addEventListener('click', () => $('file').click());
+$('file').addEventListener('change', async e => { const f = e.target.files[0]; e.target.value = ''; if (!f) return; const u = URL.createObjectURL(f), i = new Image();
+  i.onload = () => { const k = Math.min(1, 320 / Math.max(i.naturalWidth, i.naturalHeight)); let c = document.createElement('canvas'); c.width = Math.max(1, i.naturalWidth * k); c.height = Math.max(1, i.naturalHeight * k); const x = c.getContext('2d'); x.drawImage(i, 0, 0, c.width, c.height); URL.revokeObjectURL(u);
+    // light background: flip it, so the drawing glows and not the paper
+    const d = x.getImageData(0, 0, c.width, c.height).data; let s = 0, n = 0; for (let y = 0; y < c.height; y++) for (const q of [0, c.width - 1]) { const o = (y * c.width + q) * 4; s += (d[o] + d[o+1] + d[o+2]) / 765 * d[o+3] / 255; n++; }
+    S.inv = s / n > .6; S.thr = 50;
+    // columns are scarce, so empty margins are cut off
+    const bg = s / n, on = (px, py) => { const o = (py * c.width + px) * 4; return Math.abs((d[o] + d[o+1] + d[o+2]) / 765 * d[o+3] / 255 - bg) > .2; };
+    let l = c.width, r = -1, t = c.height, b = -1; for (let y = 0; y < c.height; y++) for (let q = 0; q < c.width; q++) if (on(q, y)) { l = Math.min(l, q); r = Math.max(r, q); t = Math.min(t, y); b = Math.max(b, y); }
+    if (r - l > 8 && b - t > 8) { const k = document.createElement('canvas'); k.width = r - l + 1; k.height = b - t + 1; k.getContext('2d').drawImage(c, -l, -t); c = k; }
+    picture = c; S.img = c.toDataURL('image/png').length < 4e5 ? c.toDataURL('image/png') : c.toDataURL('image/jpeg', .8); save(); $('err').hidden = true; view(); };
+  i.onerror = () => { URL.revokeObjectURL(u); fail('This file could not be read as an image.'); }; i.src = u; });
+$('thr').addEventListener('input', e => { S.thr = +e.target.value; save(); build(); });
+for (const k of ['inv', 'dit']) $(k).addEventListener('click', () => { S[k] = !S[k]; save(); view(); });
+$('start').addEventListener('click', () => start(false));
+
+/* PANEL. The page is rasterised to a coarse pixel panel (1 cell = 2 css px). A shader shows it as an old flat colour
+   display where white does not exist: every pixel is a red, a green and a blue light on three layers at different depths.
+   Held still they add up to white. The gyroscope slides the layers apart, and that colour split is the only depth cue. */
+const P = 2, glassEl = $('glass'), low = document.createElement('canvas'), lx = low.getContext('2d', { willReadFrequently: false }), tiny = document.createElement('canvas'), tx = tiny.getContext('2d');
+const flow = document.createElement('canvas'), foot = document.createElement('canvas');
+const soft = document.createElement('canvas'), bx = soft.getContext('2d'), mid = document.createElement('canvas'), mx = mid.getContext('2d');
+const BIG = 3; let bandF = [], bandG = [], rows = new Uint8Array(0);     // large type: one beam line = one font row = 3 cells
+let gl = null, U = {}, dirty = true, gw = 0, gh = 0, stageY = 0, glassOn = false; const tilt = { x: 0, y: 0, sx: 0, sy: 0, t: 0, live: 0 };
+const FRAG = `#version 300 es
+precision highp float; uniform sampler2D A,B,C,D; uniform vec2 res,off; uniform float dpr,P; out vec4 o;
+// The image is soft, the phosphors are sharp. A = panel, B = panel softened for large type, D = haze, C = beam pitch and phase per row.
+// k: which stripe (-1 red, 0 green, 1 blue), z: depth of its layer. Returns x = sharp stroke, y = overexposed spill.
+vec2 beam(vec2 p,float k,float z){
+  vec2 q=(p-off*z)/P,sz=vec2(textureSize(A,0));
+  vec4 c=texelFetch(C,ivec2(0,clamp(int(q.y),0,textureSize(C,0).y-1)),0)*255.;
+  float rp=max(1.,floor(c.r+.5)),ph=floor(c.g+.5),big=step(2.,rp),tp=mix(1.,1.5,big);   // row pitch, phase, triad pitch in cells
+  q.y-=max(k,0.)*.16*rp*big;                                      // blue lands a little low
+  float i=floor(q.x/tp-k/3.),xc=(i+.5+k/3.)*tp,dx=(q.x-xc)/tp;
+  float ry=(q.y-ph)/rp,j=floor(ry),dy=ry-j-.5;vec2 at=vec2(mix(mix(xc,floor(xc)+.5,.75),xc,big),(j+.5)*rp+ph)/sz;   // small type stays nearly crisp, or it could not be read
+ 
+  float v=clamp(mix(texture(A,at).r,texture(B,at).r*1.12,big),0.,1.);
+  float hh=mix(mix(.30,.17,big),.57,smoothstep(0.,.9,v)),t=sqrt(max(0.,1.-dy*dy/(hh*hh)));            // brightness is stroke length and width
+  float hw=mix(.10,mix(.165,.140,big),v)*t,a=.5/(tp*P*dpr);
+  float lum=pow(v,.55)*smoothstep(.015,.07,v);
+  return vec2(clamp((hw-abs(dx))/(2.*a)+.5,0.,1.)*smoothstep(0.,.25,t)*lum,lum*v*t);
+}
+void main(){
+  vec2 p=gl_FragCoord.xy/dpr;p.y=res.y-p.y;
+  vec2 r=beam(p,-1.,1.),g=beam(p,0.,0.),b=beam(p,1.,-1.);
+  vec3 L=r.x*vec3(1.,.17,.12)+g.x*vec3(.20,1.,.44)+b.x*vec3(.03,.06,.86);
+  L+=vec3(r.y,g.y*.96,b.y*.92)*.24;                                       // strong light floods the pixel, so white stays white
+  L+=vec3(texture(D,(p-off*1.6)/res).r,texture(D,p/res).r,texture(D,(p+off*1.6)/res).r)*.05;
+  o=vec4(min(L,1.),1);
+}`;
+function glassInit() {
+  try {
+    gl = glassEl.getContext('webgl2', { alpha: false, antialias: false, powerPreference: 'low-power' }); if (!gl) return false;
+    const sh = (t, s) => { const q = gl.createShader(t); gl.shaderSource(q, s); gl.compileShader(q); if (!gl.getShaderParameter(q, gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(q)); return q; };
+    const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, '#version 300 es\nvoid main(){vec2 v=vec2((gl_VertexID<<1)&2,gl_VertexID&2);gl_Position=vec4(v*2.-1.,0,1);}')); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FRAG)); gl.linkProgram(pr); if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) throw Error('link'); gl.useProgram(pr);
+    for (const k of ['A','B','C','D','res','off','dpr','P']) U[k] = gl.getUniformLocation(pr, k);
+    const tex = (i, f) => { const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, t); for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, f], [gl.TEXTURE_MAG_FILTER, f], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v); return t; };
+    tex(0, gl.LINEAR); tex(1, gl.LINEAR); tex(2, gl.NEAREST); tex(3, gl.LINEAR); ['A','B','C','D'].forEach((k, i) => gl.uniform1i(U[k], i)); return true;
+  } catch (e) { console.warn('panel off', e); gl = null; return false; }
+}
+glassEl.addEventListener('webglcontextlost', e => { e.preventDefault(); gl = null; glassMode(); });
+glassEl.addEventListener('webglcontextrestored', () => { glassInit(); glassMode(); });
+function glassMode() { glassOn = S.glass !== 'off' && !!(gl || (glassEl.dataset.tried ? null : (glassEl.dataset.tried = 1, glassInit()) && gl)); glassEl.hidden = !glassOn; document.documentElement.classList.toggle('glass', glassOn); dirty = true; }
+
+/* ----- page to panel ----- */
+const shade = v => { const k = Math.round(v * 255); return `rgb(${k},${k},${k})`; };
+function ink(x, str, cx, base, s, v) { // draws with the same tables the fonts were built from
+  x.fillStyle = shade(v);
+  for (const ch of str.normalize('NFC').toUpperCase()) { const g = Stripe.dots7(ch); if (!g) { cx += 4 * s; continue; }
+    for (const [r, c, n] of g.runs) x.fillRect(cx + c * s, base + (r - 7) * s, n * s, s); cx += (g.w + 1) * s; } return cx; }
+function raster() {
+  dirty = false; const app = $('app'), go = $('go'), sy = scrollY, gr = go.getBoundingClientRect(), fw = Math.ceil(innerWidth / P);
+  flow.width = fw; flow.height = Math.ceil(app.scrollHeight / P) + 4; foot.width = fw; foot.height = Math.ceil(gr.height / P);
+  const F = flow.getContext('2d'), K = foot.getContext('2d'); stageY = Math.round((stage.getBoundingClientRect().top + sy) / P);
+  bandF = []; bandG = []; const mark = (x, a, b, base) => (x === K ? bandG : bandF).push([a, b, ((base % BIG) + BIG) % BIG]); let sb = null;
+  mark(F, stageY, stageY + H, stageY);
+  const at = el => go.contains(el) ? [K, gr.top] : [F, -sy], skip = el => el.closest('.sr,[hidden],style,script');
+  for (const el of app.querySelectorAll('*')) { if (skip(el) || el === stage) continue;
+    const c = getComputedStyle(el), [x, oy] = at(el), r = el.getBoundingClientRect(), L = Math.round(r.left / P), R = Math.round(r.right / P), t = Math.round((r.top - oy) / P), b = Math.round((r.bottom - oy) / P);
+    if (el.id === 'start') { sb = [t, b]; x.fillStyle = shade(el.matches(':active') ? .5 : 1); x.fillRect(L, t, R - L, b - t); }
+    x.fillStyle = shade(.3); if (parseFloat(c.borderTopWidth)) x.fillRect(L, t, R - L, 1); if (parseFloat(c.borderBottomWidth)) x.fillRect(L, b - 1, R - L, 1);
+    if (el.type === 'range') { const m = Math.round((t + b) / 2), k = (el.value - el.min) / (el.max - el.min); x.fillStyle = shade(.5); x.fillRect(L, m, R - L, 1); x.fillStyle = '#fff'; x.fillRect(L + Math.round(k * (R - L - 5)), m - 7, 5, 14); }
+    if (el === document.activeElement && el.matches(':focus-visible') && el.id !== 'msg') { const q = (el.closest('label') || el).getBoundingClientRect(); x.strokeStyle = shade(.8); x.lineWidth = 1; x.strokeRect(Math.round(q.left / P) - .5, Math.round((q.top - oy) / P) + .5, Math.round(q.width / P) + 1, Math.round(q.height / P) - 1); }
+  }
+  const tw = document.createTreeWalker(app, NodeFilter.SHOW_TEXT), rg = document.createRange();
+  for (let nd; nd = tw.nextNode();) { const el = nd.parentElement; if (!nd.data.trim() || skip(el)) continue;
+    const c = getComputedStyle(el), size = parseFloat(c.fontSize), [x, oy] = at(el), v = el.id === 'start' ? 0 : /Scan/.test(c.fontFamily) ? (size > 40 ? .46 : .55) : /255/.test(c.color) ? 1 : .86;
+    for (const m of nd.data.matchAll(/\S+/g)) { rg.setStart(nd, m.index); rg.setEnd(nd, m.index + m[0].length); const r = rg.getBoundingClientRect(); const s = Math.round(size / 10 / P), base = Math.round((r.top - oy + size) / P); ink(x, m[0], Math.round(r.left / P), base, s, v);
+      if (s >= BIG) el.id === 'start' ? mark(x, sb[0], sb[1], base) : mark(x, base - 30, base + 4, base); } }
+  const m = $('msg').getBoundingClientRect(); if (m.height) { const b = msgBase(m) + Math.round(sy / P); mark(F, Math.round((m.top + sy) / P) + 1, Math.round((m.bottom + sy) / P) - 1, b); }
+}
+const msgBase = r => Math.round((r.top + r.height / 2 + 21) / P);
+function field(x) { // message box: value, own caret, follows the native scroll position
+  const m = $('msg'); if ($('ptext').hidden) return; const r = m.getBoundingClientRect(), s = BIG, on = document.activeElement === m, base = msgBase(r), i = m.selectionStart ?? m.value.length;
+  let w = 0; const wide = q => { let n = 0; for (const ch of q.normalize('NFC').toUpperCase()) n += ((Stripe.dots7(ch)?.w ?? 3) + 1) * s; return n; }; const cx = wide(m.value.slice(0, i)), full = r.width / P; w = Math.max(0, cx - full + 8);
+  x.save(); x.beginPath(); x.rect(r.left / P, r.top / P + 1, full, r.height / P - 2); x.clip(); ink(x, m.value, Math.round(r.left / P - w), base, s, 1);
+  if (on && performance.now() % 1000 < 600) { x.fillStyle = '#fff'; x.fillRect(Math.round(r.left / P + cx - w) , base - 21, 3, 21); } x.restore();
+}
+function drawGlass(dt) {
+  const w = innerWidth, h = innerHeight, r = Math.min(3, devicePixelRatio || 1), cw = Math.ceil(w / P), ch = Math.ceil(h / P);
+  if (gw !== w || gh !== h || glassEl.width !== Math.round(w * r)) { gw = w; gh = h; glassEl.width = Math.round(w * r); glassEl.height = Math.round(h * r); low.width = cw; low.height = ch; for (const c of [soft, mid]) { c.width = cw; c.height = ch; } rows = new Uint8Array(ch * 4); tiny.width = Math.ceil(cw / 6); tiny.height = Math.ceil(ch / 6); dirty = true; }
+  if (dirty) raster();
+  const oy = -Math.round(scrollY / P), gt = $('go').getBoundingClientRect().top;
+  lx.fillStyle = '#000'; lx.fillRect(0, 0, cw, ch); lx.drawImage(flow, 0, oy);
+  lx.save(); lx.translate(0, stageY + oy); lx.beginPath(); lx.rect(0, 0, W, H); lx.clip(); drawStage(dt, lx); lx.restore(); field(lx);
+  lx.fillRect(0, 0, 0, 0); lx.fillStyle = '#000'; lx.fillRect(0, Math.round(gt / P), cw, foot.height); lx.drawImage(foot, 0, Math.round(gt / P));
+  tx.imageSmoothingQuality = 'high'; tx.drawImage(low, 0, 0, tiny.width, tiny.height);
+  const smear = (x, src) => { x.globalCompositeOperation = 'copy'; x.globalAlpha = .34; x.drawImage(src, 0, 0); x.globalCompositeOperation = 'lighter'; for (const [i, j, q] of [[1,0,.21],[-1,0,.21],[0,1,.12],[0,-1,.12]]) { x.globalAlpha = q; x.drawImage(src, i, j); } };
+  smear(mx, low); smear(bx, mid);
+  const gy = Math.round(gt / P); for (let i = 0; i < ch; i++) { rows[i * 4] = 1; rows[i * 4 + 1] = 0; }
+  const lay = (list, o, lo, hi) => { for (const [a, b, ph] of list) for (let i = Math.max(lo, a + o); i < Math.min(hi, b + o); i++) { rows[i * 4] = BIG; rows[i * 4 + 1] = (((ph + o) % BIG) + BIG) % BIG; } };
+  lay(bandF, oy, 0, Math.min(ch, gy)); lay(bandG, gy, 0, ch);
+  const calm = still.matches ? 0 : 1, T = S.glass === 'low' ? 2.2 : 4.5, k = 1 - Math.exp(-dt / .07);
+  const back = Math.exp(-dt / (tilt.live ? 2.6 : .5)); if (!tilt.hold) { tilt.x *= back; tilt.y *= back; }
+  tilt.sx += (tilt.x - tilt.sx) * k; tilt.sy += (tilt.y - tilt.sy) * k; const lim = q => -Math.tanh(q * 3.2) * T * calm;
+  gl.viewport(0, 0, glassEl.width, glassEl.height);
+  [low, soft, null, tiny].forEach((c, i) => { gl.activeTexture(gl.TEXTURE0 + i); c ? gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c) : gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, ch, 0, gl.RGBA, gl.UNSIGNED_BYTE, rows); });
+  gl.uniform2f(U.res, w, h); gl.uniform2f(U.off, lim(tilt.sx), lim(tilt.sy)); gl.uniform1f(U.dpr, r); gl.uniform1f(U.P, P); gl.drawArrays(gl.TRIANGLES, 0, 3);
+}
+/* ----- what moves the layers: the gyroscope once motion is allowed, before that the finger, the pointer and the scroll ----- */
+function lean(t, w) { const dt = tilt.t ? Math.min(.05, t - tilt.t) : 0; tilt.t = t; tilt.live = 1; tilt.hold = 0; tilt.x = Math.max(-.8, Math.min(.8, tilt.x + w[1] * dt * Math.PI / 180)); tilt.y = Math.max(-.8, Math.min(.8, tilt.y + w[0] * dt * Math.PI / 180)); }
+addEventListener('pointermove', e => { if (tilt.live) return; tilt.hold = 1; tilt.x = (e.clientX / innerWidth - .5) * 1.2; tilt.y = (e.clientY / innerHeight - .5) * .9; }, { passive: true });
+for (const k of ['pointerup', 'pointercancel']) addEventListener(k, e => { if (e.pointerType !== 'mouse') tilt.hold = 0; dirty = true; });
+addEventListener('pointerdown', () => { requestAnimationFrame(() => dirty = true); }, { passive: true });
+let oldY = 0; addEventListener('scroll', () => { const d = scrollY - oldY; oldY = scrollY; if (!still.matches) { tilt.hold = 0; tilt.y = Math.max(-.25, Math.min(.25, tilt.y + d * .0015)); } }, { passive: true });
+for (const k of ['input', 'change', 'focusin', 'focusout', 'resize']) addEventListener(k, () => dirty = true);
+new MutationObserver(() => dirty = true).observe($('app'), { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['hidden', 'class', 'style', 'aria-pressed'] });
+document.fonts?.ready.then(() => dirty = true);
+// iOS hands out the gyroscope only after a tap, on every visit. So the first tap anywhere asks for it.
+async function wake(e) {
+  if (tilt.live || inApp || S.glass === 'off' || still.matches || e.target.closest?.('#start,#line,#gyro') || (hosted && !granted)) return;
+  removeEventListener('click', wake); const D = window.DeviceMotionEvent; if (!D) return;
+  try { if (D.requestPermission && await D.requestPermission() !== 'granted') return; removeEventListener('devicemotion', motion); addEventListener('devicemotion', motion); } catch {}
+}
+addEventListener('click', wake);
+
+let tick = 0, skipF = 0;
+function loop(ms) { requestAnimationFrame(loop); clock(ms); if (run) { run.fr++; drawAir(performance.now()); } else { if (hz > 90 && (skipF ^= 1)) return; const dt = Math.min(.05, (ms - tick) / 1000 || 0); if (glassOn && gl) drawGlass(dt); else drawStage(dt); } tick = ms; }
+function init() {
+  $('msg').value = S.text;
+  if (S.img) { const i = new Image(); i.onload = () => { const c = document.createElement('canvas'); c.width = i.naturalWidth; c.height = i.naturalHeight; c.getContext('2d').drawImage(i, 0, 0); picture = c; view(); }; i.src = S.img; }
+  glassMode(); view(); rate(); if (inApp) fail(AWAY); requestAnimationFrame(loop);
+}
+window.claude?.hot?.snapshot?.(() => ({ ...S, img: '' }));
+if (window.claude?.hot?.ready) claude.hot.ready(d => { const { img, ...o } = d || {}; boot(o); }); else boot(window.claude?.hot?.data);
+}
+</script>
+</body>
+</html>
